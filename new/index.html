@@ -69,12 +69,29 @@ nav a:hover{color:var(--txt)}
 .lscreen img{border-radius:6px 6px 0 0;width:100%;height:300px;object-fit:cover;object-position:left top}
 .lbase{height:16px;background:linear-gradient(#2A333E,#151B22);border-radius:0 0 18px 18px;margin:0 -26px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .phone{position:absolute;left:-40px;bottom:-30px;width:210px;background:#05080B;border-radius:34px;padding:9px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite}
-.phone img{border-radius:26px;height:400px;width:100%;object-fit:cover;object-position:top}
+
 @keyframes float{50%{transform:translateY(-12px)}}
+.phone .scr{height:400px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1C2733,#141C26);display:flex;flex-direction:column}
+.ch{display:flex;gap:9px;align-items:center;padding:16px 14px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cav{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#06120B;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.ch b{font-size:12.5px;display:block;line-height:1.2;white-space:nowrap}.ch small{font-size:11px;color:var(--acc);font-weight:700}
+.cm{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+.bub{font-size:11.5px;line-height:1.4;padding:7px 10px 14px;border-radius:13px;max-width:86%;position:relative;opacity:0;animation:pop .5s forwards}
+.bub i{position:absolute;right:8px;bottom:3px;font-size:9px;font-style:normal;opacity:.55}
+.bub.in{background:#243140;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.out{background:#1E7F52;align-self:flex-end;border-bottom-right-radius:4px}
+.bub:nth-child(1){animation-delay:.4s}.bub:nth-child(2){animation-delay:1.3s}.bub:nth-child(3){animation-delay:2.3s}.bub:nth-child(4){animation-delay:3.3s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{display:flex;gap:4px;padding:6px 2px 0 4px;opacity:0;animation:pop .5s 4.2s forwards}
+.typing span{width:6px;height:6px;border-radius:50%;background:#5D6B7A;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.3}}
+.cin{margin:0 10px 12px;background:#0F151C;border-radius:999px;padding:9px 14px;font-size:11px;color:#5D6B7A}
+
 .badge{position:absolute;right:20px;bottom:30px;background:rgba(20,27,36,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:float 7s ease-in-out infinite reverse}
 .badge b{font-size:24px;display:block;line-height:1}.badge small{color:var(--mut);font-size:13px;font-weight:600}
 .badge .ic{width:40px;height:40px;border-radius:12px;background:rgba(76,195,138,.15);display:flex;align-items:center;justify-content:center;color:var(--acc);font-weight:800}
-@media(max-width:960px){.hgrid{grid-template-columns:1fr}.devices{height:400px;margin-top:20px}.phone{width:170px;left:0;bottom:-20px}.phone img{height:330px}.lscreen img{height:240px}}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr}.devices{height:400px;margin-top:20px}.phone{width:200px;left:0;bottom:-20px}.phone .scr{height:380px}.bub{font-size:10.5px}.badge{display:none}.lscreen img{height:240px}}
 
 /* stats */
 .stats{padding:0 0 30px}
@@ -124,6 +141,7 @@ nav a:hover{color:var(--txt)}
 .cc:hover .th img{transform:scale(1.04)}
 .cc .th .lbl{position:absolute;left:14px;top:14px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(10,14,19,.8);border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--mut)}
 .cc .bd{padding:28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cc .more{display:block;margin-top:10px;color:var(--txt);font-size:14px;font-weight:800;opacity:.85}
 .cc .rs{margin-top:auto;padding-top:14px;font-weight:800;color:var(--acc);font-size:15px}
 .cc p{color:var(--mut);font-size:15.5px}
 .flowth{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;padding:20px}
@@ -236,7 +254,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 <div class="devices">
 <div class="laptop"><div class="lscreen"><div class="tb"><i></i><i></i><i></i></div><img src="img/crm-orders.webp" alt="CRM: список замовлень" loading="eager"></div><div class="lbase"></div></div>
-<div class="phone"><img src="img/radar-bot.webp" alt="AI-бот у Telegram"></div>
+<div class="phone"><div class="scr">
+<div class="ch"><div class="cav">AI</div><div><b>AI-адміністратор</b><small>онлайн</small></div></div>
+<div class="cm">
+<div class="bub in">Добрий вечір! Можна записатись на завтра після 18:00?<i>22:41</i></div>
+<div class="bub out">Добрий вечір! Завтра вільно о 18:30 і 19:15. На яку послугу вас записати?<i>22:41</i></div>
+<div class="bub in">Манікюр з покриттям, на 18:30<i>22:42</i></div>
+<div class="bub out">Готово ✅ Записала вас на завтра, 18:30. Нагадаю за 2 години до візиту.<i>22:42</i></div>
+<div class="typing"><span></span><span></span><span></span></div>
+</div>
+<div class="cin">Повідомлення</div>
+</div></div>
 <div class="badge"><div class="ic">AI</div><div><b>24/7</b><small>бот відповідає без вихідних</small></div></div>
 </div>
 </div>
@@ -272,7 +300,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="cases" style="padding-top:40px"><div class="wrap">
 <div class="shead rv-in"><div><p class="eb">Кейси</p><h2>Системи, які вже працюють</h2></div><p>Реальні проєкти. Персональні дані клієнтів на скріншотах приховано.</p></div>
 
-<div class="feat rv-in">
+<div class="feat rv-in" id="case-crm">
 <div class="tx">
 <span class="tag">E-commerce · CRM</span>
 <h3>Власна CRM: 6 сайтів, 6 акаунтів Prom і 10 ФОП в одному вікні</h3>
@@ -283,30 +311,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div><b>0 грн</b><small>абонплати за SaaS</small></div>
 <div><b>2 608</b><small>товарів у каталозі</small></div>
 </div>
+<a class="btn btn-p" style="margin-top:30px" href="cases/crm.pdf" target="_blank" rel="noopener">Детальний кейс і ціни</a>
 </div>
 <div class="im"><img src="img/crm-card.webp" alt="Картка замовлення в CRM" loading="lazy"></div>
 </div>
 
 <div class="cgrid">
-<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<a class="cc rv-in" target="_blank" rel="noopener" href="cases/radar.pdf" target="_blank" rel="noopener">
 <div class="th"><img src="img/radar-kanban.webp" alt="AI Radar: воронка лідів" loading="lazy"><span class="lbl">Ілюстрація</span></div>
-<div class="bd"><span class="tag">AI · Продажі</span><h3>AI Radar: бот, який сам знаходить клієнтів у Telegram-чатах</h3><p>AI читає профільні чати, відсіює спам і миттєво передає команді реальні запити з чернеткою відповіді.</p><div class="rs">Пошук клієнтів 24/7 без ручної роботи →</div></div>
+<div class="bd"><span class="tag">AI · Продажі</span><h3>AI Radar: бот, який сам знаходить клієнтів у Telegram-чатах</h3><p>AI читає профільні чати, відсіює спам і миттєво передає команді реальні запити з чернеткою відповіді.</p><div class="rs">Пошук клієнтів 24/7 без ручної роботи<span class="more">Детальний кейс і ціни →</span></div></div>
 </a>
-<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<a class="cc rv-in" target="_blank" rel="noopener" href="cases/antispam.pdf" target="_blank" rel="noopener">
 <div class="th"><img src="img/antiscam.webp" alt="AI-антискам: адмін-чат" loading="lazy" style="object-position:center top"></div>
-<div class="bd"><span class="tag">AI · Telegram</span><h3>Антиспам і AI-антискам для великих спільнот</h3><p>Бот сам чистить чат від фішингу, а AI-агент веде діалог із шахраями і збирає докази для адмінів.</p><div class="rs">Чат захищений без живих модераторів →</div></div>
+<div class="bd"><span class="tag">AI · Telegram</span><h3>Антиспам і AI-антискам для великих спільнот</h3><p>Бот сам чистить чат від фішингу, а AI-агент веде діалог із шахраями і збирає докази для адмінів.</p><div class="rs">Чат захищений без живих модераторів<span class="more">Детальний кейс і ціни →</span></div></div>
 </a>
-<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<a class="cc rv-in" target="_blank" rel="noopener" href="cases/automation.pdf" target="_blank" rel="noopener">
 <div class="th"><img src="img/autostep.webp" alt="Лог автоматизації" loading="lazy"><span class="lbl">Ілюстрація</span></div>
-<div class="bd"><span class="tag">Операції</span><h3>Багатопотокова автоматизація рутини в браузері</h3><p>Однакові дії для десятків профілів виконуються паралельно, з повторами при збоях і звітом в Excel.</p><div class="rs">12 потоків замість ручної роботи →</div></div>
+<div class="bd"><span class="tag">Операції</span><h3>Багатопотокова автоматизація рутини в браузері</h3><p>Однакові дії для десятків профілів виконуються паралельно, з повторами при збоях і звітом в Excel.</p><div class="rs">12 потоків замість ручної роботи<span class="more">Детальний кейс і ціни →</span></div></div>
 </a>
-<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<a class="cc rv-in" target="_blank" rel="noopener" href="cases/analytics.pdf" target="_blank" rel="noopener">
 <div class="th"><div class="flowth"><div>SendPulse</div><i>→</i><div>NetHunt CRM</div><i>→</i><div class="on">Looker Studio</div></div></div>
-<div class="bd"><span class="tag">Аналітика</span><h3>Наскрізна аналітика продажів в одному дашборді</h3><p>Розсилки, угоди і дзвінки менеджерів синхронізуються через API, власник бачить усю воронку за одним посиланням.</p><div class="rs">Звіти без ручних таблиць →</div></div>
+<div class="bd"><span class="tag">Аналітика</span><h3>Наскрізна аналітика продажів в одному дашборді</h3><p>Розсилки, угоди і дзвінки менеджерів синхронізуються через API, власник бачить усю воронку за одним посиланням.</p><div class="rs">Звіти без ручних таблиць<span class="more">Детальний кейс і ціни →</span></div></div>
 </a>
 </div>
 
-<div class="pdf rv-in"><div><b>Усі кейси детально</b><p class="mut" style="font-size:15px">20 сторінок: задачі, рішення, скріншоти і результати.</p></div><a class="btn btn-g" href="AIM_Cases.pdf" target="_blank" rel="noopener">Відкрити PDF</a></div>
+<div class="pdf rv-in"><div><b>Усі кейси в одній презентації</b><p class="mut" style="font-size:15px">20 сторінок: усі п'ять проєктів зі скріншотами і результатами.</p></div><a class="btn btn-g" href="AIM_Cases.pdf" target="_blank" rel="noopener">Відкрити PDF</a></div>
 </div></section>
 
 <!-- PRICING -->
@@ -384,7 +413,7 @@ const Q=[
 ['Скільки коштує?','Telegram-бот від $250, AI-адміністратор від $600, CRM від $1 000. Точну ціну фіксуємо після 30-хвилинної розмови.'],
 ['Які терміни?','Простий бот від 5-7 днів, AI-адміністратор від 2 тижнів. CRM залежить від інтеграцій, термін називаємо після розбору.'],
 ['Як оплата?','Поетапно, за письмовим договором. Спочатку показуємо робочу версію, потім ви платите за етап.'],
-['Покажіть приклади','Кейси на цій сторінці, а детально, з усіма скріншотами, у PDF: <a href="AIM_Cases.pdf" target="_blank" style="color:#4CC38A;text-decoration:underline">відкрити</a>.'],
+['Покажіть приклади','Кейси на цій сторінці, у кожного є детальна презентація з цінами. Усі разом: <a href="AIM_Cases.pdf" target="_blank" style="color:#4CC38A;text-decoration:underline">відкрити</a>.'],
 ['Чий буде код?','Ваш. Передаємо код, доступи і документацію, система працює на вашому сервері.']
 ];
 const qb=document.getElementById('qb'),qs=document.getElementById('qs');
