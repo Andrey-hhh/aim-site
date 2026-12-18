@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIM Technology | CRM, AI-боти та автоматизація для бізнесу</title>
+<meta name="description" content="Робимо кастомні CRM, AI-ботів для Telegram, Instagram і Viber, інтеграції та автоматизацію рутини. Код і дані ваші, без вічної абонплати.">
+<meta property="og:title" content="AIM Technology | CRM, AI-боти та автоматизація">
+<meta property="og:description" content="Кастомні CRM, AI-боти й автоматизація, які забирають рутину з вашого бізнесу.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://andrey-hhh.github.io/aim-site/og.png">
+<meta property="og:url" content="https://andrey-hhh.github.io/aim-site/new/">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0E13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0E13'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3Ccircle cx='24' cy='21' r='2.2' fill='%234CC38A'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Manrope';src:url('fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#0A0E13;--bg2:#10161D;--card:#141B24;--line:rgba(255,255,255,.09);--txt:#F2F5F3;--mut:#9AA6B4;--acc:#4CC38A;--acc2:#1E7F52;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:110px 0;position:relative}
+.eb{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+h1{font-size:clamp(40px,6.2vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.02em;max-width:820px}
+h3{font-size:21px;line-height:1.3;font-weight:800}
+.mut{color:var(--mut)}
+.acc{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;border-radius:999px;padding:16px 28px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:inherit}
+.btn-p{background:var(--acc);color:#06120B;box-shadow:0 10px 40px rgba(76,195,138,.35)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(76,195,138,.5)}
+.btn-g{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(10,14,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:26px;font-weight:800;letter-spacing:.5px}.logo b{color:var(--acc)}
+nav{display:flex;gap:30px;font-size:15px;font-weight:700;color:var(--mut)}
+nav a:hover{color:var(--txt)}
+.hd .btn{padding:11px 20px;font-size:14px}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{padding:150px 0 70px;overflow-x:clip}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.55}
+.g1{width:620px;height:620px;background:#1E7F52;top:-200px;right:-160px}
+.g2{width:420px;height:420px;background:#1D3A66;bottom:-140px;left:-160px;opacity:.6}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 10px;margin-bottom:26px;background:rgba(255,255,255,.03)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.hero p.sub{font-size:20px;color:var(--mut);margin:26px 0 36px;max-width:560px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--mut);font-weight:700}
+.trust span:before{content:'✓';color:var(--acc);margin-right:8px}
+.devices{position:relative;height:470px}
+.laptop{position:absolute;right:0;top:0;width:100%;max-width:600px}
+.lscreen{background:#1A222C;border-radius:16px 16px 0 0;padding:10px 10px 0;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.lscreen .tb{height:22px;display:flex;gap:6px;align-items:center;padding-left:6px}
+.lscreen .tb i{width:9px;height:9px;border-radius:50%;background:#3A4553}
+.lscreen img{border-radius:6px 6px 0 0;width:100%;height:300px;object-fit:cover;object-position:left top}
+.lbase{height:16px;background:linear-gradient(#2A333E,#151B22);border-radius:0 0 18px 18px;margin:0 -26px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.phone{position:absolute;left:-40px;bottom:-30px;width:210px;background:#05080B;border-radius:34px;padding:9px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite}
+.phone img{border-radius:26px;height:400px;width:100%;object-fit:cover;object-position:top}
+@keyframes float{50%{transform:translateY(-12px)}}
+.badge{position:absolute;right:20px;bottom:30px;background:rgba(20,27,36,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:float 7s ease-in-out infinite reverse}
+.badge b{font-size:24px;display:block;line-height:1}.badge small{color:var(--mut);font-size:13px;font-weight:600}
+.badge .ic{width:40px;height:40px;border-radius:12px;background:rgba(76,195,138,.15);display:flex;align-items:center;justify-content:center;color:var(--acc);font-weight:800}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr}.devices{height:400px;margin-top:20px}.phone{width:170px;left:0;bottom:-20px}.phone img{height:330px}.lscreen img{height:240px}}
+
+/* stats */
+.stats{padding:0 0 30px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.sgrid>div{padding:30px 28px;border-right:1px solid var(--line)}
+.sgrid>div:last-child{border-right:0}
+.sgrid b{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.sgrid p{font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr 1fr}.sgrid>div:nth-child(2){border-right:0}.sgrid>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* marquee */
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-top:70px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq .tr{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font-weight:800;color:#5D6B7A;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.mq .tr span:after{content:'·';margin-left:44px;color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* services */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.shead p{max-width:420px;color:var(--mut)}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:36px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.sv:hover{border-color:rgba(76,195,138,.4);transform:translateY(-3px)}
+.sv .n{font-size:13px;font-weight:800;color:var(--acc);letter-spacing:2px;margin-bottom:22px}
+.sv p{color:var(--mut);margin-top:12px}
+.sv ul{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.sv li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);color:#C6D0DA}
+.sv.big{background:linear-gradient(145deg,#15301F 0%,var(--card) 60%)}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
+
+/* cases */
+.feat{display:grid;grid-template-columns:1fr 1.25fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-bottom:20px}
+.feat .tx{padding:44px}
+.feat .im{background:#0D1218;padding:34px 0 0 34px;display:flex;align-items:flex-end;overflow:hidden}
+.feat .im img{border-radius:12px 0 0 0;box-shadow:0 30px 60px rgba(0,0,0,.5);width:130%;max-width:none}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);background:rgba(76,195,138,.12);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.feat h3{font-size:30px;letter-spacing:-.01em}
+.feat p{color:var(--mut);margin-top:14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.kpis div{border-top:1px solid var(--line);padding-top:14px}
+.kpis b{font-size:28px;display:block;line-height:1.1}
+.kpis small{color:var(--mut);font-size:14px;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.cc:hover{transform:translateY(-4px);border-color:rgba(76,195,138,.35)}
+.cc .th{height:240px;overflow:hidden;background:#0D1218;position:relative}
+.cc .th img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s}
+.cc:hover .th img{transform:scale(1.04)}
+.cc .th .lbl{position:absolute;left:14px;top:14px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(10,14,19,.8);border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--mut)}
+.cc .bd{padding:28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cc .rs{margin-top:auto;padding-top:14px;font-weight:800;color:var(--acc);font-size:15px}
+.cc p{color:var(--mut);font-size:15.5px}
+.flowth{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;padding:20px}
+.flowth div{background:#18212C;border:1px solid var(--line);border-radius:14px;padding:16px 14px;font-size:13px;font-weight:800;text-align:center;min-width:96px}
+.flowth div.on{background:rgba(76,195,138,.15);border-color:rgba(76,195,138,.4);color:var(--acc)}
+.flowth i{color:var(--acc);font-style:normal;font-weight:800}
+.pdf{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px;background:var(--bg2);border:1px dashed rgba(255,255,255,.16);border-radius:var(--r);padding:26px 30px}
+.pdf b{font-size:19px}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat .tx{padding:30px}.cgrid{grid-template-columns:1fr}.flowth div{min-width:0;padding:12px 8px;font-size:12px}}
+
+/* pricing */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px;display:flex;flex-direction:column}
+.pc.hot{border-color:rgba(76,195,138,.5);background:linear-gradient(170deg,#143022,var(--card) 55%);position:relative}
+.pc.hot:before{content:'Найчастіше замовляють';position:absolute;top:-13px;left:34px;background:var(--acc);color:#06120B;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.pc .pr{font-size:44px;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px}
+.pc .pr small{font-size:17px;color:var(--mut);font-weight:700;margin-right:6px}
+.pc .tm{color:var(--mut);font-size:14px;font-weight:700}
+.pc ul{list-style:none;margin:24px 0 30px;display:flex;flex-direction:column;gap:11px}
+.pc li{padding-left:28px;position:relative;font-size:15.5px;color:#C9D2DB}
+.pc li:before{content:'';position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:rgba(76,195,138,.2);box-shadow:inset 0 0 0 4px var(--acc)}
+.pc .btn{margin-top:auto;justify-content:center}
+.pnote{display:flex;gap:16px;align-items:center;margin-top:20px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px 28px;flex-wrap:wrap}
+.pnote b{font-size:17px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.st{border-top:2px solid var(--line);padding-top:26px;position:relative}
+.st:before{counter-increment:s;content:'0' counter(s);font-size:48px;font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(76,195,138,.7);display:block;line-height:1;margin-bottom:18px}
+.st.on{border-color:var(--acc)}
+.st p{color:var(--mut);margin-top:10px;font-size:15.5px}
+.st small{display:inline-block;margin-top:14px;font-weight:800;color:var(--acc);font-size:13px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* reviews */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:36px;display:flex;flex-direction:column;gap:22px}
+.rv q{font-size:18px;line-height:1.6;quotes:none;color:#DDE4EA}
+.rv .who{display:flex;gap:14px;align-items:center;margin-top:auto}
+.rv .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1E7F52,#1D3A66);display:flex;align-items:center;justify-content:center;font-weight:800}
+.rv small{color:var(--mut);font-weight:600}
+.stars{color:var(--acc);letter-spacing:3px}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}}
+
+/* faq */
+.fq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:26px 50px 26px 0;font-size:19px;font-weight:800;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';position:absolute;right:6px;top:20px;font-size:30px;font-weight:400;color:var(--acc);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 0 26px;max-width:760px}
+
+/* cta */
+.cta{text-align:center;background:radial-gradient(800px 400px at 50% 0%,rgba(30,127,82,.45),transparent 70%),var(--bg2);border:1px solid var(--line);border-radius:34px;padding:90px 30px;overflow:hidden}
+.cta h2{margin:0 auto}
+.cta p{color:var(--mut);max-width:560px;margin:22px auto 36px;font-size:19px}
+.cta .ctas{justify-content:center}
+.cta .mail{margin-top:26px;color:var(--mut);font-weight:700;font-size:15px}
+footer{padding:40px 0 60px;color:#5D6B7A;font-size:14px;font-weight:600}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv-in{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv-in.v{opacity:1;transform:none}
+
+/* quick answers widget */
+.qa-btn{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--acc);color:#06120B;border:0;cursor:pointer;box-shadow:0 12px 40px rgba(76,195,138,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.qa-btn:hover{transform:scale(1.06)}
+.qa-btn svg{width:28px;height:28px}
+.qa{position:fixed;right:22px;bottom:96px;z-index:60;width:360px;max-width:calc(100vw - 44px);background:#121922;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;transform:translateY(20px) scale(.97);opacity:0;pointer-events:none;transition:all .25s}
+.qa.o{transform:none;opacity:1;pointer-events:auto}
+.qa .qh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.qa .qh .av{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#06120B;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qa .qh small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.qa .qb{padding:16px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{font-size:14.5px;line-height:1.5;padding:11px 14px;border-radius:16px;max-width:88%}
+.msg.b{background:#1B2531;border-bottom-left-radius:4px}
+.msg.u{background:var(--acc);color:#06120B;font-weight:700;align-self:flex-end;border-bottom-right-radius:4px}
+.qa .qs{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.qa .qs button{font-family:inherit;font-size:13px;font-weight:700;background:transparent;color:var(--txt);border:1px solid rgba(76,195,138,.4);border-radius:999px;padding:7px 12px;cursor:pointer}
+.qa .qs button:hover{background:rgba(76,195,138,.12)}
+.qa .qf{padding:14px 16px;border-top:1px solid var(--line)}
+.qa .qf .btn{width:100%;justify-content:center;padding:13px}
+</style>
+</head>
+<body>
+
+<header id="hd"><div class="wrap hd">
+<a href="#top" class="logo">AIM<b>.</b></a>
+<nav><a href="#services">Послуги</a><a href="#cases">Кейси</a><a href="#pricing">Ціни</a><a href="#process">Як працюємо</a><a href="#faq">FAQ</a></nav>
+<a class="btn btn-p" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Написати</a>
+</div></header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap hgrid">
+<div>
+<div class="pill"><span class="dot"></span>Беремо нові проєкти на січень</div>
+<h1>CRM і AI-боти, які забирають <span class="acc">рутину</span> з вашого бізнесу</h1>
+<p class="sub">Робимо системи під ваші процеси: CRM, AI-адміністраторів у месенджерах, інтеграції та автоматизацію. Код і дані ваші, без вічної абонплати.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2 1.4 11.7c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>Обговорити задачу</a>
+<a class="btn btn-g" href="#cases">Подивитися кейси</a>
+</div>
+<div class="trust"><span>Фіксована ціна до старту</span><span>Оплата поетапно</span><span>Код і доступи ваші</span></div>
+</div>
+<div class="devices">
+<div class="laptop"><div class="lscreen"><div class="tb"><i></i><i></i><i></i></div><img src="img/crm-orders.webp" alt="CRM: список замовлень" loading="eager"></div><div class="lbase"></div></div>
+<div class="phone"><img src="img/radar-bot.webp" alt="AI-бот у Telegram"></div>
+<div class="badge"><div class="ic">AI</div><div><b>24/7</b><small>бот відповідає без вихідних</small></div></div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats"><div class="wrap">
+<div class="sgrid rv-in">
+<div><b>25 986</b><p>замовлень пройшло через CRM, яку ми зробили</p></div>
+<div><b>12 → 1</b><p>каналів продажу зведено в одне вікно</p></div>
+<div><b>10 ФОП</b><p>з автоматичними чеками без ручної роботи</p></div>
+<div><b>100%</b><p>коду і даних належить клієнту</p></div>
+</div>
+</div>
+<div class="mq"><div class="tr">
+<span>Python</span><span>Telegram</span><span>Instagram</span><span>Viber</span><span>WhatsApp</span><span>AI / LLM</span><span>EspoCRM</span><span>KeyCRM</span><span>NetHunt</span><span>Нова Пошта</span><span>Checkbox</span><span>Prom</span><span>Binotel</span><span>Looker Studio</span><span>FastAPI</span><span>PostgreSQL</span>
+<span>Python</span><span>Telegram</span><span>Instagram</span><span>Viber</span><span>WhatsApp</span><span>AI / LLM</span><span>EspoCRM</span><span>KeyCRM</span><span>NetHunt</span><span>Нова Пошта</span><span>Checkbox</span><span>Prom</span><span>Binotel</span><span>Looker Studio</span><span>FastAPI</span><span>PostgreSQL</span>
+</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services"><div class="wrap">
+<div class="shead rv-in"><div><p class="eb">Послуги</p><h2>Що ми робимо</h2></div><p>Не продаємо підписку на чужий сервіс. Розбираємося, як працює ваш бізнес, і будуємо рішення саме під нього.</p></div>
+<div class="svc">
+<div class="sv big rv-in"><div class="n">01</div><h3>AI-боти й AI-адміністратори</h3><p>Відповідають клієнтам в Telegram, Instagram, Viber і WhatsApp, записують, приймають замовлення і передають менеджеру тільки готових клієнтів.</p><ul><li>24/7</li><li>Запис і замовлення</li><li>Відповіді на питання</li><li>Передача в CRM</li></ul></div>
+<div class="sv rv-in"><div class="n">02</div><h3>Кастомна CRM</h3><p>Своя система замість дорогих SaaS: замовлення з усіх каналів, доставка, чеки, телефонія і звіти в одному вікні на вашому сервері.</p><ul><li>Нова Пошта</li><li>Checkbox</li><li>IP-телефонія</li><li>Prom і сайти</li></ul></div>
+<div class="sv rv-in"><div class="n">03</div><h3>Інтеграції та автоматизація</h3><p>Зв'язуємо CRM, таблиці, месенджери й сервіси між собою. Прибираємо ручне копіювання і повторювані дії в браузері.</p><ul><li>API</li><li>Парсинг</li><li>Браузерні сценарії</li><li>Telegram-сповіщення</li></ul></div>
+<div class="sv rv-in"><div class="n">04</div><h3>Аналітика і звіти</h3><p>Збираємо цифри з усіх сервісів в один дашборд або щоденний звіт у Telegram. Власник бачить картину без ручних таблиць.</p><ul><li>Looker Studio</li><li>Google Sheets</li><li>Щоденні звіти</li></ul></div>
+</div>
+</div></section>
+
+<!-- CASES -->
+<section id="cases" style="padding-top:40px"><div class="wrap">
+<div class="shead rv-in"><div><p class="eb">Кейси</p><h2>Системи, які вже працюють</h2></div><p>Реальні проєкти. Персональні дані клієнтів на скріншотах приховано.</p></div>
+
+<div class="feat rv-in">
+<div class="tx">
+<span class="tag">E-commerce · CRM</span>
+<h3>Власна CRM: 6 сайтів, 6 акаунтів Prom і 10 ФОП в одному вікні</h3>
+<p>Магазин промислового обладнання обробляв замовлення в платному SaaS, абонплата росла разом з обсягами, а ТТН і чеки робили вручну. Ми перенесли все в кастомну CRM на сервері клієнта.</p>
+<div class="kpis">
+<div><b>25 986</b><small>замовлень у системі</small></div>
+<div><b>1 клік</b><small>щоб створити ТТН</small></div>
+<div><b>0 грн</b><small>абонплати за SaaS</small></div>
+<div><b>2 608</b><small>товарів у каталозі</small></div>
+</div>
+</div>
+<div class="im"><img src="img/crm-card.webp" alt="Картка замовлення в CRM" loading="lazy"></div>
+</div>
+
+<div class="cgrid">
+<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<div class="th"><img src="img/radar-kanban.webp" alt="AI Radar: воронка лідів" loading="lazy"><span class="lbl">Ілюстрація</span></div>
+<div class="bd"><span class="tag">AI · Продажі</span><h3>AI Radar: бот, який сам знаходить клієнтів у Telegram-чатах</h3><p>AI читає профільні чати, відсіює спам і миттєво передає команді реальні запити з чернеткою відповіді.</p><div class="rs">Пошук клієнтів 24/7 без ручної роботи →</div></div>
+</a>
+<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<div class="th"><img src="img/antiscam.webp" alt="AI-антискам: адмін-чат" loading="lazy" style="object-position:center top"></div>
+<div class="bd"><span class="tag">AI · Telegram</span><h3>Антиспам і AI-антискам для великих спільнот</h3><p>Бот сам чистить чат від фішингу, а AI-агент веде діалог із шахраями і збирає докази для адмінів.</p><div class="rs">Чат захищений без живих модераторів →</div></div>
+</a>
+<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<div class="th"><img src="img/autostep.webp" alt="Лог автоматизації" loading="lazy"><span class="lbl">Ілюстрація</span></div>
+<div class="bd"><span class="tag">Операції</span><h3>Багатопотокова автоматизація рутини в браузері</h3><p>Однакові дії для десятків профілів виконуються паралельно, з повторами при збоях і звітом в Excel.</p><div class="rs">12 потоків замість ручної роботи →</div></div>
+</a>
+<a class="cc rv-in" href="AIM_Cases.pdf" target="_blank" rel="noopener">
+<div class="th"><div class="flowth"><div>SendPulse</div><i>→</i><div>NetHunt CRM</div><i>→</i><div class="on">Looker Studio</div></div></div>
+<div class="bd"><span class="tag">Аналітика</span><h3>Наскрізна аналітика продажів в одному дашборді</h3><p>Розсилки, угоди і дзвінки менеджерів синхронізуються через API, власник бачить усю воронку за одним посиланням.</p><div class="rs">Звіти без ручних таблиць →</div></div>
+</a>
+</div>
+
+<div class="pdf rv-in"><div><b>Усі кейси детально</b><p class="mut" style="font-size:15px">20 сторінок: задачі, рішення, скріншоти і результати.</p></div><a class="btn btn-g" href="AIM_Cases.pdf" target="_blank" rel="noopener">Відкрити PDF</a></div>
+</div></section>
+
+<!-- PRICING -->
+<section id="pricing" style="padding-top:40px"><div class="wrap">
+<div class="shead rv-in"><div><p class="eb">Ціни</p><h2>Зрозумілі орієнтири вартості</h2></div><p>Точну ціну фіксуємо в договорі після розбору задачі. Жодних доплат по ходу.</p></div>
+<div class="pgrid">
+<div class="pc rv-in"><h3>Telegram-бот</h3><div class="pr"><small>від</small>$250</div><div class="tm">від 5-7 днів</div><ul><li>Запис, замовлення, заявки</li><li>Відповіді на часті питання</li><li>Сповіщення вам у Telegram</li><li>Адмін-панель для контенту</li></ul><a class="btn btn-g" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Обговорити</a></div>
+<div class="pc hot rv-in"><h3>AI-адміністратор</h3><div class="pr"><small>від</small>$600</div><div class="tm">від 2 тижнів</div><ul><li>Розуміє звичайну мову клієнтів</li><li>Telegram, Instagram, Viber, сайт</li><li>Записує і продає 24/7</li><li>Передає ліди в CRM чи таблицю</li></ul><a class="btn btn-p" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Обговорити</a></div>
+<div class="pc rv-in"><h3>CRM під ключ</h3><div class="pr"><small>від</small>$1 000</div><div class="tm">терміни після розбору</div><ul><li>Усі канали продажу в одному вікні</li><li>Нова Пошта, Checkbox, телефонія</li><li>Ролі й доступи для команди</li><li>Розгортання на вашому сервері</li></ul><a class="btn btn-g" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Обговорити</a></div>
+</div>
+<div class="pnote rv-in"><b>Інтеграції, парсинг і автоматизація</b><span class="mut">від $350, залежно від кількості сервісів і складності.</span></div>
+</div></section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-top:40px"><div class="wrap">
+<div class="shead rv-in"><div><p class="eb">Як працюємо</p><h2>Чотири кроки без сюрпризів</h2></div></div>
+<div class="steps">
+<div class="st on rv-in"><h3>Розмова</h3><p>Безкоштовно розбираємо задачу і показуємо схожі рішення наживо.</p><small>30 хвилин</small></div>
+<div class="st rv-in"><h3>ТЗ і фіксована ціна</h3><p>Описуємо результат, етапи, терміни і вартість у письмовому договорі.</p><small>1-2 дні</small></div>
+<div class="st rv-in"><h3>Розробка і демо</h3><p>Показуємо робочу версію на ваших даних. Оплата поетапна, за готовий результат.</p><small>від 5 днів</small></div>
+<div class="st rv-in"><h3>Запуск</h3><p>Передаємо код і доступи, навчаємо команду і залишаємось на зв'язку.</p><small>супровід</small></div>
+</div>
+</div></section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding-top:40px"><div class="wrap">
+<div class="shead rv-in"><div><p class="eb">Відгуки</p><h2>Що кажуть клієнти</h2></div><p>Більше відгуків і скріншоти переписок надішлемо в Telegram.</p></div>
+<div class="rgrid">
+<div class="rv rv-in"><div class="stars">★★★★★</div><q>Звернулася до Андрія із завданням зібрати великий масив статей та метаданих з новинного сайту за 12 років для наукового дослідження. Андрій одразу зрозумів суть задачі і взявся до роботи без зволікань. Усе було виконано напрочуд швидко й акуратно, дані надійшли в зручному форматі. Рекомендую як надійного і компетентного професіонала.</q><div class="who"><div class="av">Д</div><div><b>Дослідниця</b><br><small>Збір і аналіз даних</small></div></div></div>
+<div class="rv rv-in"><div class="stars">★★★★★</div><q>Дуже задоволений роботою! Сайт зробив якісно та швидко, завжди оперативно відповідає на запитання й допомагає з усіма нюансами. Рекомендую!</q><div class="who"><div class="av">В</div><div><b>Власник</b><br><small>Товарний бізнес</small></div></div></div>
+</div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:40px"><div class="wrap">
+<div class="shead rv-in"><div><p class="eb">FAQ</p><h2>Часті запитання</h2></div></div>
+<div class="fq rv-in">
+<details><summary>Чим ваша CRM краща за готові сервіси?</summary><p>Готові сервіси зручні на старті, але ви платите щомісяця за кожного користувача і підлаштовуєтесь під чужу логіку. Ми робимо систему під ваші процеси, вона працює на вашому сервері, і вічної абонплати немає.</p></details>
+<details><summary>Кому належатиме код і дані?</summary><p>Вам. Після запуску передаємо код, доступи і всю документацію. Ви не залежите від нас і можете розвивати систему з будь-ким.</p></details>
+<details><summary>Що, якщо результат не сподобається?</summary><p>До старту фіксуємо в договорі ТЗ і критерії приймання. Оплата поетапна: спочатку показуємо робочу версію, потім ви платите за етап.</p></details>
+<details><summary>Скільки триває розробка?</summary><p>Простий бот від 5-7 днів, AI-адміністратор від 2 тижнів, CRM залежить від кількості інтеграцій. Точний термін називаємо після розбору задачі.</p></details>
+<details><summary>Чи можна почати з чогось невеликого?</summary><p>Так. Часто починаємо з одного модуля, наприклад бота або однієї інтеграції, і далі додаємо інше, коли бачите результат.</p></details>
+<details><summary>Що після запуску?</summary><p>Залишаємось на зв'язку: виправляємо помилки, допрацьовуємо систему під нові процеси і навчаємо команду. Умови супроводу фіксуємо в договорі.</p></details>
+</div>
+</div></section>
+
+<!-- CTA -->
+<section style="padding-top:30px"><div class="wrap">
+<div class="cta rv-in">
+<p class="eb">Почнемо</p>
+<h2>Розкажіть, що забирає час у вашому бізнесі</h2>
+<p>За 30 хвилин розберемо задачу, покажемо схожі рішення і скажемо, скільки це коштуватиме.</p>
+<div class="ctas"><a class="btn btn-p" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Написати в Telegram</a><a class="btn btn-g" href="mailto:andriidobrostan@gmail.com">Написати на пошту</a></div>
+<div class="mail">andriidobrostan@gmail.com · t.me/andrii_dob2121</div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span><b style="color:#9AA6B4">AIM<span class="acc">.</span></b> Technology · Українська команда розробки</span><span>© 2026</span></div></footer>
+
+<!-- QUICK ANSWERS -->
+<button class="qa-btn" id="qaBtn" aria-label="Швидкі відповіді"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+<div class="qa" id="qa">
+<div class="qh"><div class="av">A</div><div><b>AIM Technology</b><small>Швидкі відповіді</small></div></div>
+<div class="qb" id="qb"><div class="msg b">Вітаю! Оберіть питання, і я одразу відповім. Або напишіть Андрію в Telegram 👇</div></div>
+<div class="qs" id="qs"></div>
+<div class="qf"><a class="btn btn-p" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Написати в Telegram</a></div>
+</div>
+
+<script>
+const hd=document.getElementById('hd');
+addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv-in').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+const Q=[
+['Скільки коштує?','Telegram-бот від $250, AI-адміністратор від $600, CRM від $1 000. Точну ціну фіксуємо після 30-хвилинної розмови.'],
+['Які терміни?','Простий бот від 5-7 днів, AI-адміністратор від 2 тижнів. CRM залежить від інтеграцій, термін називаємо після розбору.'],
+['Як оплата?','Поетапно, за письмовим договором. Спочатку показуємо робочу версію, потім ви платите за етап.'],
+['Покажіть приклади','Кейси на цій сторінці, а детально, з усіма скріншотами, у PDF: <a href="AIM_Cases.pdf" target="_blank" style="color:#4CC38A;text-decoration:underline">відкрити</a>.'],
+['Чий буде код?','Ваш. Передаємо код, доступи і документацію, система працює на вашому сервері.']
+];
+const qb=document.getElementById('qb'),qs=document.getElementById('qs');
+Q.forEach(([q,a])=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{qb.insertAdjacentHTML('beforeend',`<div class="msg u">${q}</div>`);setTimeout(()=>{qb.insertAdjacentHTML('beforeend',`<div class="msg b">${a}</div>`);qb.scrollTop=qb.scrollHeight},350);qb.scrollTop=qb.scrollHeight};qs.appendChild(b)});
+document.getElementById('qaBtn').onclick=()=>document.getElementById('qa').classList.toggle('o');
+</script>
+</body>
+</html>
