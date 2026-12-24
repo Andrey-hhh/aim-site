@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Демо: AI-адміністратор і CRM для клініки | AIM Technologies</title>
+<meta name="description" content="Інтерактивне демо: AI-адміністратор записує пацієнта, нагадує про візит, а все видно в CRM клініки.">
+<meta property="og:title" content="Демо: AI-адміністратор і CRM для клініки">
+<meta property="og:description" content="Напишіть як пацієнт і подивіться, як запис зʼявляється в CRM.">
+<meta name="theme-color" content="#0A0E13">
+<style>
+@font-face{font-family:'Manrope';src:url('../../fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:'Manrope';src:url('../../fonts/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#0A0E13;--card:#141B24;--card2:#1A232E;--line:#243040;--acc:#4CC38A;--acc2:#1E7F52;--txt:#F2F5F3;--mut:#9AA6B4;--warn:#E8B04B;--red:#E5675C;--blue:#5B9BE6;--vio:#A98BF0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(76,195,138,.13),transparent 60%),var(--bg)}
+a{color:var(--acc);text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px;white-space:nowrap}.logo i{color:var(--acc);font-style:normal}.logo span{color:var(--mut);font-weight:600;font-size:15px;margin-left:8px}
+.hright{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{background:transparent;border:0;color:var(--mut);font-weight:700;font-size:13px;padding:8px 11px}
+.lang button.on{background:var(--acc);color:#06130c}
+.hbtn{font-size:14px;font-weight:700;border:1px solid var(--line);padding:9px 14px;border-radius:10px;color:var(--txt);white-space:nowrap}
+.intro{padding:6px 0 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+h1{font-size:clamp(26px,4.2vw,42px);line-height:1.12;font-weight:800;margin-bottom:10px;max-width:780px}
+h1 span+span{color:var(--acc)}
+.lead{color:var(--mut);font-size:16px;line-height:1.55;max-width:720px}
+.note{margin-top:12px;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:inline-block;max-width:760px;line-height:1.5}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.play{background:var(--acc);color:#06130c;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;box-shadow:0 8px 30px rgba(76,195,138,.25)}
+.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-weight:700;font-size:14px}
+.ghost:disabled{opacity:.45;cursor:default}
+.tabs{display:none;gap:8px;margin:4px 0 10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0}
+.tabs button{flex:1;font-weight:700;font-size:15px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+.tabs button.on{color:var(--txt);border-color:var(--acc);background:#13241c}
+.dot{position:absolute;top:8px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--red);display:none;box-shadow:0 0 0 4px rgba(229,103,92,.2)}
+.dot.show{display:block}
+.grid{display:grid;grid-template-columns:390px 1fr;gap:20px;align-items:start;padding-bottom:30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chat{display:flex;flex-direction:column;height:760px;position:sticky;top:12px}
+.ch-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card2)}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;color:#06130c;font-size:14px;flex:none;position:relative}
+.av:after{content:'';position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#43d17a;border:2px solid var(--card2)}
+.ch-name{font-weight:700;font-size:15px;line-height:1.2}.ch-sub{font-size:12px;color:var(--acc)}
+.chanbar{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:center;overflow-x:auto}
+.chanbar button{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 8px;white-space:nowrap}
+.chanbar button.on{color:var(--txt);border-color:var(--acc);background:#13241c}
+.ico{width:14px;height:14px;flex:none;vertical-align:-2px}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-line;animation:pop .25s ease;word-wrap:break-word}
+.m small{display:block;font-size:10.5px;opacity:.55;margin-top:3px;text-align:right}
+.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.me{background:var(--acc2);align-self:flex-end;border-bottom-right-radius:5px}
+.sys{align-self:center;font-size:11.5px;color:var(--mut);background:#0f151c;border:1px dashed var(--line);padding:5px 11px;border-radius:20px;animation:pop .25s ease;text-align:center}
+.sys.call{color:var(--red);border-color:#5a2a27;background:#1d1212}
+.typing{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:4px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 4px;max-height:140px;overflow:auto}
+.qr button{font-size:13.5px;font-weight:600;color:var(--acc);background:transparent;border:1px solid var(--acc2);border-radius:18px;padding:7px 12px;animation:pop .25s ease;transition:background .15s,transform .15s}
+.qr button:hover,.qr button.press{background:#1b3b2a;transform:scale(.96)}
+.inp{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.inp input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:11px 15px;outline:none}
+.inp input:focus{border-color:var(--acc2)}
+.inp button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--acc);color:#06130c;font-size:18px;font-weight:800}
+.crm{padding:16px}
+.crm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.crm-t{font-weight:800;font-size:17px}.crm-d{font-size:13px;color:var(--mut)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--acc);background:#13241c;border:1px solid #1f4a33;padding:5px 10px;border-radius:20px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.6)}100%{box-shadow:0 0 0 8px rgba(76,195,138,0)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;transition:border-color .4s}
+.kpi b{display:block;font-size:25px;font-weight:800;transition:color .4s}
+.kpi span{font-size:12px;color:var(--mut)}
+.kpi.flash{border-color:var(--acc)}.kpi.flash b{color:var(--acc)}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 8px;flex-wrap:wrap}
+.sec{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.br{display:flex;gap:4px;flex-wrap:wrap}
+.br button{font-size:12px;font-weight:700;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.br button.on{color:var(--txt);border-color:var(--acc);background:#13241c}
+.calw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card2);margin-bottom:14px}
+.cal{display:grid;min-width:640px;position:relative}
+.cal .hd{font-size:12px;font-weight:700;padding:9px 8px;border-bottom:1px solid var(--line);border-left:1px solid #1f2935;line-height:1.25}
+.cal .hd small{display:block;color:var(--mut);font-weight:500;font-size:11px}
+.cal .tc{font-size:11px;color:var(--mut);text-align:right;padding-right:6px}
+.cal .col{position:relative;border-left:1px solid #1f2935}
+.cal .tc div,.cal .col .ln{height:var(--h);border-bottom:1px solid #1c2531}
+.cal .tc div{padding-top:3px;border-bottom-color:transparent}
+.ap{position:absolute;left:4px;right:4px;border-radius:8px;padding:5px 7px;font-size:11.5px;line-height:1.3;overflow:hidden;border-left:3px solid;transition:all .4s}
+.ap b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap span{opacity:.85;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+.s-new{background:#16273a;border-color:var(--blue);color:#cfe3fa}
+.s-ok{background:#143022;border-color:var(--acc);color:#d4f3e3}
+.s-wait{background:#33291a;border-color:var(--warn);color:#f6e3bf}
+.s-move{background:#271f38;border-color:var(--vio);color:#e3d8fb}
+.s-done{background:#1d242e;border-color:#56606c;color:var(--mut)}
+.ap.fresh{animation:glow 1.2s ease 3}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}50%{box-shadow:0 0 0 4px rgba(76,195,138,.6)}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:-6px 0 14px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:130px}
+.card-p{font-size:13.5px;line-height:1.75}
+.card-p .k{color:var(--mut);display:inline-block;min-width:96px}
+.empty{color:var(--mut);font-size:13px;line-height:1.5}
+.log{list-style:none;font-size:13px;max-height:210px;overflow:auto}
+.log li{padding:6px 0;border-bottom:1px solid #1c2633;display:flex;gap:8px;animation:pop .3s ease;line-height:1.4}
+.log time{color:var(--mut);flex:none;font-variant-numeric:tabular-nums}
+.task{font-size:13px;padding:8px 10px;border-radius:9px;background:#2a2316;border:1px solid #4a3c1c;margin-bottom:6px;animation:pop .3s ease;line-height:1.45}
+.task.red{background:#2a1716;border-color:#5a2a27}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:var(--acc);color:#06130c;font-weight:700;font-size:14px;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .35s;z-index:50;max-width:92vw;text-align:center;cursor:pointer}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:10px 0 26px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.f b{display:block;margin-bottom:6px;font-size:15px}.f p{color:var(--mut);font-size:14px;line-height:1.5}
+.cta{background:linear-gradient(135deg,#12261c,#0f1a14);border:1px solid var(--acc2);border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.cta h3{font-size:21px;font-weight:800;margin-bottom:6px}.cta p{color:var(--mut);font-size:14.5px;line-height:1.5;max-width:600px}
+.btn{display:inline-block;background:var(--acc);color:#06130c;font-weight:800;font-size:15px;padding:13px 20px;border-radius:12px}
+footer{color:var(--mut);font-size:12.5px;padding:0 0 30px;line-height:1.6}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}#remSum{font-size:12px;color:var(--mut)}.rq{display:grid;grid-template-columns:46px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #1c2633;font-size:13px;animation:pop .3s ease}.rq:last-child{border-bottom:0}.rq small{color:var(--mut);font-size:11.5px}.lg{font-size:10px;font-weight:800;border:1px solid var(--line);border-radius:5px;padding:1px 4px;color:var(--mut);margin-left:6px;vertical-align:1px}.lg.i{color:var(--warn);border-color:#4a3c1c}.r-pend{background:#1d242e;color:var(--mut)}.r-sent{background:#1c3550;color:#8fc0f5}.r-ok{background:#173a29;color:var(--acc)}.r-move{background:#2e2540;color:#b9a1f0}.r-none{background:#3a1b19;color:#f19a91}.bot.rtl{direction:rtl;text-align:right}.me.rtl{direction:rtl}
+.hint{display:none;font-size:11.5px;color:var(--mut);margin:-4px 0 8px}
+@media(max-width:1000px){
+ .grid{grid-template-columns:1fr}
+ .tabs{display:flex}
+ .grid>.panel{display:none}.grid>.panel.vis{display:block}
+ .chat{position:relative;top:0;height:calc(100vh - 92px);height:calc(100dvh - 92px);min-height:460px}
+ .grid>.chat.vis{display:flex}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .cols,.feat{grid-template-columns:1fr}
+ .hint{display:block}
+ .logo span{display:none}
+ .hbtn{display:none}
+ .ctrl{width:100%}.ctrl .play{flex:1.4;padding:13px 12px}.ctrl .ghost{flex:1;padding:13px 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo">AIM<i>.</i><span id="forWhom"></span></div>
+ <div class="hright">
+  <div class="lang"><button data-l="ua" class="on">УКР</button><button data-l="ru">РУС</button></div>
+  <a class="hbtn" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener" data-k="tg"></a>
+ </div>
+</header>
+
+<section class="intro">
+ <div>
+  <div class="tag" data-k="tag"></div>
+  <h1><span data-k="h1a"></span> <span data-k="h1b"></span></h1>
+  <p class="lead" data-k="lead"></p>
+  <div class="note" id="note"></div>
+ </div>
+ <div class="ctrl">
+  <button class="play" id="play"></button>
+  <button class="ghost" id="remindAll"></button>
+  <button class="ghost" id="missed"></button>
+ </div>
+</section>
+
+<div class="tabs">
+ <button id="tChat" class="on" data-k="tabChat"></button>
+ <button id="tCrm"><span data-k="tabCrm"></span><span class="dot" id="dot"></span></button>
+</div>
+
+<div class="grid">
+ <div class="panel chat vis" id="pChat">
+  <div class="ch-top">
+   <div class="av" id="avatar"></div>
+   <div><div class="ch-name" id="clinicName"></div><div class="ch-sub" data-k="online"></div></div>
+  </div>
+  <div class="chanbar" id="chan"></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="qr" id="qr"></div>
+  <form class="inp" id="form" autocomplete="off">
+   <input id="in" maxlength="300" enterkeyhint="send">
+   <button type="submit" aria-label="send">➤</button>
+  </form>
+ </div>
+
+ <div class="panel crm" id="pCrm">
+  <div class="crm-top">
+   <div><div class="crm-t" id="crmTitle"></div><div class="crm-d" id="today"></div></div>
+   <span class="live"><i></i><span data-k="aiWorks"></span></span>
+  </div>
+  <div class="kpis">
+   <div class="kpi" id="k1"><b>0</b><span data-k="k1"></span></div>
+   <div class="kpi" id="k2"><b>0</b><span data-k="k2"></span></div>
+   <div class="kpi" id="k3"><b>0</b><span data-k="k3"></span></div>
+   <div class="kpi" id="k4"><b>0</b><span data-k="k4"></span></div>
+  </div>
+  <div class="sechead"><div class="sec" data-k="sched"></div><div class="br" id="brTabs"></div></div>
+  <div class="hint" data-k="scrollHint"></div>
+  <div class="calw" id="calw"><div class="cal" id="cal"></div></div>
+  <div class="legend" id="legend"></div>
+  <div class="box" id="remBox" style="margin-bottom:14px"><div class="sechead"><div class="sec" data-k="remQ"></div><span class="src" id="remSum"></span></div><div id="remq"></div></div>
+  <div class="cols">
+   <div class="box"><div class="sec" style="margin-bottom:8px" data-k="card"></div><div id="card" class="card-p"></div></div>
+   <div class="box"><div class="sec" style="margin-bottom:8px" data-k="tasks"></div><div id="tasks"></div></div>
+  </div>
+  <div class="box" style="margin-top:14px"><div class="sec" style="margin-bottom:8px" data-k="log"></div><ul class="log" id="log"></ul></div>
+ </div>
+</div>
+
+<section>
+ <div class="feat">
+  <div class="f"><b data-k="f1t"></b><p data-k="f1p"></p></div>
+  <div class="f"><b data-k="f2t"></b><p data-k="f2p"></p></div>
+  <div class="f"><b data-k="f3t"></b><p data-k="f3p"></p></div>
+  <div class="f"><b data-k="f4t"></b><p data-k="f4p"></p></div>
+ </div>
+ <div class="cta">
+  <div><h3 id="ctaH"></h3><p data-k="ctaP"></p></div>
+  <a class="btn" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener" data-k="ctaBtn"></a>
+ </div>
+ <footer>AIM Technologies · <span data-k="foot"></span> · <a href="../../" data-k="cases"></a></footer>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const qs=new URLSearchParams(location.search);
+const _pm=location.pathname.match(/demo\/([a-z]+)\//);const KEY=(qs.get('c')||(_pm&&_pm[1]!=='clinic'?_pm[1]:'demo'));
+let lang=qs.get('l')==='ru'?'ru':'ua';
+const L=(ua,ru)=>lang==='ru'&&ru!=null?ru:ua;
+const T=o=>o==null?'':(typeof o==='string'?o:(o[lang]||o.ua));
+
+const IC={
+ Instagram:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg>',
+ Telegram:'<svg class="ico" viewBox="0 0 24 24"><path fill="#2AABEE" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5Zm-4 4.1-8.4 7.6-.3 3.3-1.4-4.6 9.7-6.1c.5-.3.9 0 .4.4Z"/></svg>',
+ Viber:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7360F2" stroke-width="2"><path d="M12 2.5c5.5 0 8.5 2.3 8.5 8.3s-3 8.2-8.5 8.2c-1 0-1.9-.1-2.7-.2L6 21.5v-3.4C3.9 16.8 3.5 14.4 3.5 10.8 3.5 4.8 6.5 2.5 12 2.5Z"/><path d="M9 7.5c.5-.3 1-.2 1.3.3l.7 1.2c.2.4.1.9-.3 1.1l-.5.3c.4 1.2 1.3 2.1 2.5 2.6l.3-.5c.3-.4.7-.5 1.1-.3l1.2.7c.5.3.6.8.3 1.3-.6 1-1.6 1.4-2.8.9-2.2-.9-3.7-2.4-4.5-4.6-.4-1.1-.1-2.1.7-2.6Z" fill="#7360F2" stroke="none"/></svg>',
+ 'Сайт':'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#9AA6B4" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
+ 'Телефон':'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" stroke-width="2.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>'
+};
+const CHN={Instagram:'Instagram',Telegram:'Telegram',Viber:'Viber','Сайт':'Сайт','Телефон':'Телефон'};
+
+const CONFIGS={
+ demo:{
+  name:{ua:'Клініка «Демо Мед»',ru:'Клиника «Демо Мед»'},short:'ДМ',forWhom:'',
+  note:{ua:'Демо на тестовій клініці «Демо Мед». Лікарі, ціни і пацієнти вигадані. У реальному проєкті AI працює з вашими послугами, лікарями і розкладом.',ru:'Демо на тестовой клинике «Демо Мед». Врачи, цены и пациенты вымышлены. В реальном проекте AI работает с вашими услугами, врачами и расписанием.'},
+  hours:[9,19],
+  branches:[{id:'m',n:{ua:'Головна',ru:'Главная'},addr:{ua:'вул. Демонстраційна, 1',ru:'ул. Демонстрационная, 1'}}],
+  workTime:{ua:'щодня з 8:00 до 20:00, у неділю до 15:00',ru:'ежедневно с 8:00 до 20:00, в воскресенье до 15:00'},
+  docs:{
+   ter:{n:{ua:'Терапевт',ru:'Терапевт'},dr:{ua:'д-р Ковальчук І.',ru:'д-р Ковальчук И.'},price:{ua:'700 грн',ru:'700 грн'},slots:['10:00','11:30','15:00'],alt:['12:30','16:30'],kw:/терапевт|температур|кашл|застуд|простуд|горл|тиск|давлен/},
+   ped:{n:{ua:'Педіатр',ru:'Педиатр'},dr:{ua:'д-р Мельник О.',ru:'д-р Мельник О.'},price:{ua:'650 грн',ru:'650 грн'},slots:['09:30','13:00','17:00'],alt:['14:00','18:00'],kw:/педіатр|педиатр|дитин|ребен|сина|сына| син | сын |доньк|доч|малюк|малыш/},
+   gyn:{n:{ua:'Гінеколог',ru:'Гинеколог'},dr:{ua:'д-р Савчук Н.',ru:'д-р Савчук Н.'},price:{ua:'800 грн',ru:'800 грн'},slots:['10:30','14:30','16:00'],alt:['11:00','17:30'],kw:/гінеколог|гинеколог/},
+   uzd:{n:{ua:'УЗД',ru:'УЗИ'},dr:{ua:'д-р Бойко Т.',ru:'д-р Бойко Т.'},price:{ua:'від 650 грн',ru:'от 650 грн'},slots:['09:00','12:00','15:30'],alt:['13:30','16:00'],kw:/узд|узи|ультразв/}
+  },
+  urgent:'ter',painKw:/болить|біль|болит|боль|погано|плохо/,
+  urgentTxt:{ua:'Співчуваю. З такими скаргами рекомендую почати з терапевта: він огляне і за потреби направить до вузького спеціаліста. Якщо стан важкий, телефонуйте 103.',ru:'Сочувствую. С такими жалобами рекомендую начать с терапевта: он осмотрит и при необходимости направит к узкому специалисту. Если состояние тяжёлое, звоните 103.'},
+  react:{ua:'минуло пів року після вашого візиту. Рекомендуємо планово перевіритись. Підібрати зручний час?',ru:'прошло полгода после вашего визита. Рекомендуем плановый осмотр. Подобрать удобное время?'},
+  seed:[{t:'09:00',p:'Ірина К.',d:'uzd',s:'Телефон',st:'ok'},{t:'10:00',p:'Максим Д.',d:'ped',s:'Instagram',st:'wait',ai:1},{t:'14:00',p:'Світлана Р.',d:'ter',s:'Telegram',st:'new',ai:1},{t:'16:30',p:'Олег П.',d:'gyn',s:'Сайт',st:'new'},{t:'12:00',p:'Анна В.',d:'ped',s:'Viber',st:'ok',ai:1}],
+  auto:{first:{ua:'Добрий день! Сильно болить горло і температура, можна до лікаря завтра?',ru:'Добрый день! Сильно болит горло и температура, можно к врачу завтра?'},q:{ua:'а у вас є паркінг?',ru:'а у вас есть парковка?'}}
+ },
+ id:{
+  name:{ua:'I.D. Clinic',ru:'I.D. Clinic'},short:'ID',batch:1,forWhom:'× I.D. Clinic',tag:'Демо для I.D. Clinic',cta:{ua:'Так може працювати I.D. Clinic',ru:'Так может работать I.D. Clinic'},
+  note:{ua:'Демо-концепт для I.D. Clinic. Лікарі, ціни (позначені *) і пацієнти умовні. У реальному проєкті нагадування і запис працюють з вашим розкладом і прайсом, українською, англійською та арабською.',ru:'Демо-концепт для I.D. Clinic. Врачи, цены (отмечены *) и пациенты условные. В реальном проекте напоминания и запись работают с вашим расписанием и прайсом, на украинском, английском и арабском.'},
+  hours:[9,18],
+  branches:[{id:'kr',n:{ua:'Крюківщина',ru:'Крюковщина'},addr:{ua:'Крюківщина, вул. Перемоги, 38',ru:'Крюковщина, ул. Победы, 38'}}],
+  workTime:{ua:'пн-пт 9:00-18:00, сб 10:00-16:00, нд вихідний',ru:'пн-пт 9:00-18:00, сб 10:00-16:00, вс выходной'},
+  docs:{
+   uzd:{n:{ua:'УЗД-діагностика',ru:'УЗИ-диагностика'},dr:{ua:'д-р Кравець Т.',ru:'д-р Кравец Т.'},price:{ua:'від 700 грн*',ru:'от 700 грн*'},slots:['09:00','11:30','15:00'],alt:['13:00','16:30'],kw:/узд|узи|ультразв/},
+   gyn:{n:{ua:'Гінеколог',ru:'Гинеколог'},dr:{ua:'д-р Олійник Н.',ru:'д-р Олейник Н.'},price:{ua:'консультація від 900 грн*',ru:'консультация от 900 грн*'},slots:['10:00','12:30','16:00'],alt:['14:00','17:00'],kw:/гінеколог|гинеколог|вагітн|беремен/},
+   repro:{n:{ua:'Репродуктолог',ru:'Репродуктолог'},dr:{ua:'д-р Захарченко І.',ru:'д-р Захарченко И.'},price:{ua:'консультація від 1 200 грн*',ru:'консультация от 1 200 грн*'},slots:['10:30','13:30','17:00'],alt:['12:00','15:30'],kw:/репрод|екз|эко|ivf|безпліддя|бесплодие|планув|планир/,extra:{ua:'На першу консультацію візьміть, будь ласка, результати попередніх обстежень, якщо вони є.',ru:'На первую консультацию возьмите, пожалуйста, результаты предыдущих обследований, если они есть.'}},
+   cosm:{n:{ua:'Косметолог',ru:'Косметолог'},dr:{ua:'Мороз А.',ru:'Мороз А.'},price:{ua:'від 1 000 грн*',ru:'от 1 000 грн*'},slots:['11:00','14:30','16:30'],alt:['12:30','17:00'],kw:/космет|ботокс|філер|филлер|шкір|кожа|обличч|лица|пілінг|пилинг/},
+   ped:{n:{ua:'Педіатр',ru:'Педиатр'},dr:{ua:'д-р Савченко О.',ru:'д-р Савченко О.'},price:{ua:'від 700 грн*',ru:'от 700 грн*'},slots:['09:30','12:00','15:30'],alt:['11:00','17:00'],kw:/педіатр|педиатр|дитин|ребен|сина|сына| син | сын |доньк|доч|малюк|малыш/}
+  },
+  kwOrder:['repro','uzd','cosm','ped','gyn'],
+  urgent:'uzd',painKw:/болить|біль|болит|боль|тягне|тянет/,
+  urgentTxt:{ua:'Співчуваю. Найближче вікно на УЗД завтра о 9:00, першим пацієнтом. Якщо біль сильний або різко посилюється, будь ласка, телефонуйте 103.',ru:'Сочувствую. Ближайшее окно на УЗИ завтра в 9:00, первым пациентом. Если боль сильная или резко усиливается, пожалуйста, звоните 103.'},
+  react:{ua:'минуло пів року після вашого візиту. Рекомендуємо плановий check-up, щоб усе було під контролем. Підібрати зручний час?',ru:'прошло полгода после вашего визита. Рекомендуем плановый check-up, чтобы всё было под контролем. Подобрать удобное время?'},
+  seed:[
+   {t:'09:00',p:'Марина Т.',d:'gyn',s:'Телефон',st:'new',out:'ok'},
+   {t:'10:00',p:'Ahmad K.',d:'repro',s:'Instagram',st:'new',ai:1,lang:'AR',arName:'أحمد'},
+   {t:'13:00',p:'Оксана Л.',d:'uzd',s:'Сайт',st:'new',ai:1,out:'ok'},
+   {t:'11:00',p:'Ірина В.',d:'ped',s:'Viber',st:'new',ai:1,out:'ok'},
+   {t:'15:00',p:'Наталія Б.',d:'cosm',s:'Telegram',st:'new',out:'move'},
+   {t:'14:30',p:'Олена Д.',d:'gyn',s:'Instagram',st:'new',ai:1,out:'none'},
+   {t:'11:30',p:'Sarah W.',d:'gyn',s:'Сайт',st:'new',ai:1,lang:'EN',out:'ok'}
+  ],
+  auto:{first:{ua:'Добрий вечір! Тягне внизу живота, хочу зробити УЗД. Можна завтра?',ru:'Добрый вечер! Тянет внизу живота, хочу сделать УЗИ. Можно завтра?'},q:{ua:'а консультації англійською проводите? чоловік іноземець',ru:'а консультации на английском проводите? муж иностранец'}}
+ },
+ dk:{
+  name:{ua:'DK Family Clinic',ru:'DK Family Clinic'},short:'DK',forWhom:'× DK Family Clinic',tag:'Демо для DK Family Clinic',h1b:{ua:'для стоматології',ru:'для стоматологии'},cta:{ua:'Так може працювати DK Family Clinic',ru:'Так может работать DK Family Clinic'},
+  note:{ua:'Демо-концепт для DK Family Clinic. Лікарі, ціни (позначені *) і пацієнти умовні. У реальному проєкті AI працює з вашим прайсом, лікарями і розкладом обох філій.',ru:'Демо-концепт для DK Family Clinic. Врачи, цены (отмечены *) и пациенты условные. В реальном проекте AI работает с вашим прайсом, врачами и расписанием обоих филиалов.'},
+  hours:[10,20],
+  branches:[{id:'kyiv',n:{ua:'Київ, Лівий берег',ru:'Киев, Левый берег'},addr:{ua:'Київ, вул. Каховська, 62а',ru:'Киев, ул. Каховская, 62а'}},{id:'chn',n:{ua:'Чернігів',ru:'Чернигов'},addr:{ua:'Чернігів, вул. Стрілецька, 106',ru:'Чернигов, ул. Стрелецкая, 106'}}],
+  workTime:{ua:'пн-сб 10:00-20:00, нд 10:00-16:00',ru:'пн-сб 10:00-20:00, вс 10:00-16:00'},
+  docs:{
+   ther:{n:{ua:'Стоматолог-терапевт',ru:'Стоматолог-терапевт'},dr:{ua:'д-р Іваненко А.',ru:'д-р Иваненко А.'},price:{ua:'консультація безкоштовно, лікування карієсу від 1 500 грн*',ru:'консультация бесплатно, лечение кариеса от 1 500 грн*'},slots:['10:00','12:30','17:00'],alt:['14:00','19:00'],kw:/терапевт|карієс|кариес|пломб/},
+   kids:{n:{ua:'Дитячий стоматолог',ru:'Детский стоматолог'},dr:{ua:'д-р Коваль М.',ru:'д-р Коваль М.'},price:{ua:'перший адаптаційний візит від 600 грн*',ru:'первый адаптационный визит от 600 грн*'},slots:['10:30','14:30','16:00'],alt:['12:30','17:30'],kw:/дитин|дитяч|дет|ребен|сина|сына| син | сын |доньк|доч|малюк|малыш/,extra:{ua:'Перший візит для дитини адаптаційний: знайомимось, граємо, без болю і страху 🙂',ru:'Первый визит для ребёнка адаптационный: знакомимся, играем, без боли и страха 🙂'}},
+   hyg:{n:{ua:'Професійна гігієна',ru:'Профессиональная гигиена'},dr:{ua:'гігієніст Лисенко О.',ru:'гигиенист Лысенко О.'},price:{ua:'1 800 грн*',ru:'1 800 грн*'},slots:['11:00','13:30','18:30'],alt:['15:30','19:00'],kw:/чистк|гігієн|гигиен|камін|камен|наліт|налет|відбіл|отбел/},
+   impl:{n:{ua:'Імплантолог',ru:'Имплантолог'},dr:{ua:'д-р Шевченко Д.',ru:'д-р Шевченко Д.'},price:{ua:'консультація безкоштовно, вартість імплантації після КТ',ru:'консультация бесплатно, стоимость имплантации после КТ'},slots:['11:30','16:00','17:30'],alt:['12:30','19:00'],kw:/імплант|имплант|протез|немає зуб|нет зуб|видалил|удалил/,extra:{ua:'Якщо у вас є КТ, візьміть його з собою. Якщо немає, зробимо на місці.',ru:'Если у вас есть КТ, возьмите его с собой. Если нет, сделаем на месте.'}},
+   orto:{n:{ua:'Ортодонт',ru:'Ортодонт'},dr:{ua:'д-р Романенко Ю.',ru:'д-р Романенко Ю.'},price:{ua:'консультація від 500 грн*',ru:'консультация от 500 грн*'},slots:['10:00','14:00','17:00'],alt:['15:00','18:30'],kw:/брекет|ортодонт|вирівн|выровн|елайнер|элайнер|прикус|криві|кривые/}
+  },
+  kwOrder:['orto','impl','hyg','kids','ther'],
+  urgent:'ther',painKw:/болить|біль|болит|боль|ниє|ноет|опух|флюс|гостр|остр/,
+  urgentTxt:{ua:'Співчуваю 😔 З гострим болем приймаємо першочергово. Найближче вікно у стоматолога-терапевта завтра о 10:00, першим пацієнтом. Якщо зʼявився сильний набряк обличчя або висока температура, телефонуйте 103.',ru:'Сочувствую 😔 С острой болью принимаем в первую очередь. Ближайшее окно у стоматолога-терапевта завтра в 10:00, первым пациентом. Если появился сильный отёк лица или высокая температура, звоните 103.'},
+  react:{ua:'минуло пів року після вашого візиту 🦷 Саме час для професійної гігієни, щоб зуби залишались здоровими. Підібрати зручний час?',ru:'прошло полгода после вашего визита 🦷 Самое время для профессиональной гигиены, чтобы зубы оставались здоровыми. Подобрать удобное время?'},
+  seed:[
+   {t:'10:00',p:'Ірина К.',d:'hyg',b:'kyiv',s:'Телефон',st:'ok'},
+   {t:'11:30',p:'Максим Д.',d:'kids',b:'kyiv',s:'Instagram',st:'wait',ai:1},
+   {t:'13:00',p:'Світлана Р.',d:'ther',b:'chn',s:'Viber',st:'new',ai:1},
+   {t:'15:00',p:'Олег П.',d:'impl',b:'kyiv',s:'Сайт',st:'new'},
+   {t:'16:30',p:'Анна В.',d:'orto',b:'chn',s:'Telegram',st:'ok',ai:1},
+   {t:'18:00',p:'Віктор Л.',d:'ther',b:'kyiv',s:'Телефон',st:'wait'},
+   {t:'13:30',p:'Дарина М.',d:'kids',b:'chn',s:'Instagram',st:'ok',ai:1},
+   {t:'14:00',p:'Юрій С.',d:'hyg',b:'chn',s:'Viber',st:'new',ai:1}
+  ],
+  auto:{first:{ua:'Добрий вечір! Болить зуб, вже другий день ниє. Можна до вас завтра?',ru:'Добрый вечер! Болит зуб, уже второй день ноет. Можно к вам завтра?'},q:{ua:'а лікувати можна під седацією?',ru:'а лечить можно под седацией?'}}
+ }
+};
+const C=CONFIGS[KEY]||CONFIGS.demo;
+const multiBranch=C.branches.length>1;
+
+const P={
+ ua:{tg:'Написати в Telegram',tag:'Інтерактивне демо',h1a:'AI-адміністратор і CRM',lead:'Напишіть як пацієнт: запитайте ціну, запишіться, перенесіть запис або поставте будь-яке питання. Поруч видно, що в цей момент бачить адміністратор у CRM. На телефоні це вкладка «CRM».',
+  play:'▶ Дивитись демо (1 хв)',stop:'■ Зупинити',missed:'📞 Пропущений дзвінок',tabChat:'💬 Пацієнт',tabCrm:'🗂 CRM',online:'AI-адміністратор · онлайн 24/7',ph:'Напишіть повідомлення...',
+  aiWorks:'AI працює',k1:'записів на завтра',k2:'з них записав AI',k3:'підтверджено',k4:'задач адміну',sched:'Розклад на завтра',all:'Усі філії',scrollHint:'← розклад гортається вбік →',card:'Картка пацієнта',tasks:'Задачі адміністратору',log:'Журнал подій',
+  emptyCard:'Запишіться в чаті, і тут зʼявиться картка нового пацієнта.',emptyTasks:'AI передає сюди питання, на які не може відповісти сам, і пропущені дзвінки.',
+  f1t:'Усі канали в одному місці',f1p:'Instagram, Telegram, Viber, сайт і пропущені дзвінки. Пацієнт пише, де зручно, адміністратор бачить усе в одній CRM.',
+  f2t:'Записи 24/7 без дзвінків',f2p:'AI відповідає вдень і вночі, підбирає вільне вікно у потрібного лікаря і в потрібній філії.',
+  f3t:'Менше неявок',f3p:'Нагадування за день і за 2 години, підтвердження в один дотик, перенос без дзвінка адміністратору.',
+  f4t:'Складне передає людині',f4p:'Якщо питання медичне або нестандартне, AI не вигадує відповідь, а створює задачу адміністратору.',
+  cta:'Хочете так само для своєї клініки?',ctaDk:'Так може працювати DK Family Clinic',ctaP:'За 20 хвилин у Zoom покажемо, як це ляже на ваші процеси, і назвемо ціну та терміни. Систему розгортаємо на вашому сервері, код і дані ваші.',ctaBtn:'Обговорити в Telegram',foot:'CRM, AI-боти та автоматизація',cases:'кейси і ціни',
+  remind:'🔔 Розіслати нагадування',remQ:'Нагадування на завтра',rPend:'чекає розсилки',rSent:'надіслано',rOk:'підтвердив',rMove:'переніс',rNone:'мовчить → дзвінок',todayL:'Сьогодні',schedL:'розклад на',legNew:'новий',legWait:'очікує підтвердження',legOk:'підтверджено',legMove:'перенесено',legDone:'візит завершено'},
+ ru:{tg:'Написать в Telegram',tag:'Интерактивное демо',h1a:'AI-администратор и CRM',lead:'Напишите как пациент: спросите цену, запишитесь, перенесите запись или задайте любой вопрос. Рядом видно, что в этот момент видит администратор в CRM. На телефоне это вкладка «CRM».',
+  play:'▶ Смотреть демо (1 мин)',stop:'■ Остановить',missed:'📞 Пропущенный звонок',tabChat:'💬 Пациент',tabCrm:'🗂 CRM',online:'AI-администратор · онлайн 24/7',ph:'Напишите сообщение...',
+  aiWorks:'AI работает',k1:'записей на завтра',k2:'из них записал AI',k3:'подтверждено',k4:'задач админу',sched:'Расписание на завтра',all:'Все филиалы',scrollHint:'← расписание листается вбок →',card:'Карточка пациента',tasks:'Задачи администратору',log:'Журнал событий',
+  emptyCard:'Запишитесь в чате, и здесь появится карточка нового пациента.',emptyTasks:'AI передаёт сюда вопросы, на которые не может ответить сам, и пропущенные звонки.',
+  f1t:'Все каналы в одном месте',f1p:'Instagram, Telegram, Viber, сайт и пропущенные звонки. Пациент пишет, где удобно, администратор видит всё в одной CRM.',
+  f2t:'Записи 24/7 без звонков',f2p:'AI отвечает днём и ночью, подбирает свободное окно у нужного врача и в нужном филиале.',
+  f3t:'Меньше неявок',f3p:'Напоминания за день и за 2 часа, подтверждение в одно касание, перенос без звонка администратору.',
+  f4t:'Сложное передаёт человеку',f4p:'Если вопрос медицинский или нестандартный, AI не выдумывает ответ, а создаёт задачу администратору.',
+  cta:'Хотите так же для своей клиники?',ctaDk:'Так может работать DK Family Clinic',ctaP:'За 20 минут в Zoom покажем, как это ляжет на ваши процессы, и назовём цену и сроки. Систему разворачиваем на вашем сервере, код и данные ваши.',ctaBtn:'Обсудить в Telegram',foot:'CRM, AI-боты и автоматизация',cases:'кейсы и цены',
+  remind:'🔔 Разослать напоминания',remQ:'Напоминания на завтра',rPend:'ждёт рассылки',rSent:'отправлено',rOk:'подтвердил',rMove:'перенёс',rNone:'молчит → звонок',todayL:'Сегодня',schedL:'расписание на',legNew:'новая',legWait:'ждёт подтверждения',legOk:'подтверждено',legMove:'перенесено',legDone:'визит завершён'}
+};
+if(C.tag){P.ua.tag=C.tag;P.ru.tag=C.tag}
+P.ua.h1b=C.h1b?C.h1b.ua:'для клініки';P.ru.h1b=C.h1b?C.h1b.ru:'для клиники';
+const p=k=>P[lang][k];
+
+const WD={ua:['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'],ru:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота']};
+const MON={ua:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']};
+const now=new Date();const tm=new Date(now);tm.setDate(now.getDate()+1);
+const dstr=d=>`${d.getDate()} ${MON[lang][d.getMonth()]}`;
+const tmStr=()=>`завтра, ${WD[lang][tm.getDay()]} ${dstr(tm)}`;
+const clock=()=>new Date().toTimeString().slice(0,5);
+
+const msgs=$('#msgs'),qr=$('#qr'),inp=$('#in');
+let channel='Instagram',busy=false,flow=0,patient=null,appt=null,step='start',sel={d:null,b:null},tasks=0,branchView='all',auto=false,mobileCrm=false,curBtns=[];
+const seedRows=()=>C.seed.map(r=>({...r,b:r.b||C.branches[0].id}));
+let rows=seedRows();
+const ST={new:'s-new',ok:'s-ok',wait:'s-wait',move:'s-move',done:'s-done'};
+const docN=k=>T(C.docs[k].n);
+const brN=id=>T((C.branches.find(b=>b.id===id)||C.branches[0]).n);
+const brA=id=>T((C.branches.find(b=>b.id===id)||C.branches[0]).addr);
+
+function applyLang(){
+ document.documentElement.lang=lang==='ru'?'ru':'uk';
+ document.querySelectorAll('[data-k]').forEach(e=>{const v=p(e.dataset.k);if(v!=null)e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('#note').textContent=T(C.note);$('#clinicName').textContent=T(C.name);$('#avatar').textContent=C.short;$('#forWhom').textContent=C.forWhom;
+ $('#crmTitle').textContent=`CRM · ${T(C.name)}`;
+ $('#today').textContent=`${p('todayL')} ${dstr(now)} · ${p('schedL')} ${dstr(tm)}`;
+ $('#ctaH').textContent=C.cta?T(C.cta):p('cta');
+ $('#play').textContent=auto?p('stop'):p('play');$('#missed').textContent=p('missed');$('#remindAll').textContent=p('remind');
+ inp.placeholder=p('ph');
+ $('#legend').innerHTML=[['legNew','#5B9BE6'],['legWait','#E8B04B'],['legOk','#4CC38A'],['legMove','#A98BF0'],['legDone','#56606c']].map(x=>`<span><i style="background:${x[1]}"></i>${p(x[0])}</span>`).join('');
+ renderChan();renderBr();renderCal();renderCard();if(!tasks)$('#tasks').innerHTML=`<span class="empty">${p('emptyTasks')}</span>`;
+}
+function renderChan(){$('#chan').innerHTML=['Instagram','Telegram','Viber','Сайт'].map(c=>`<button data-c="${c}" class="${c===channel?'on':''}">${IC[c]}${CHN[c]}</button>`).join('')}
+$('#chan').onclick=e=>{const b=e.target.closest('button');if(!b||auto)return;channel=b.dataset.c;renderChan();sys(L(`Пацієнт пише через ${channel}. Відповідає той самий AI, запис потрапляє в ту саму CRM`,`Пациент пишет через ${channel}. Отвечает тот же AI, запись попадает в ту же CRM`))};
+function renderBr(){
+ if(!multiBranch){$('#brTabs').innerHTML='';return}
+ const list=[['all',p('all')]].concat(C.branches.map(b=>[b.id,T(b.n)]));
+ $('#brTabs').innerHTML=list.map(([id,n])=>`<button data-b="${id}" class="${branchView===id?'on':''}">${n}</button>`).join('');
+}
+$('#brTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;branchView=b.dataset.b;renderBr();renderCal()};
+const HH=58;
+function setK(id,v){const k=$(id);const b=k.querySelector('b');if(b.textContent!=String(v)){b.textContent=v;k.classList.add('flash');setTimeout(()=>k.classList.remove('flash'),1500)}}
+function renderCal(fresh){
+ const [h0,h1]=C.hours;const ks=Object.keys(C.docs);const cal=$('#cal');
+ cal.style.gridTemplateColumns=`46px repeat(${ks.length},minmax(118px,1fr))`;cal.style.setProperty('--h',HH+'px');
+ let h=`<div class="hd"></div>`+ks.map(k=>`<div class="hd">${docN(k)}<small>${T(C.docs[k].dr)}</small></div>`).join('');
+ let tc='<div class="tc">';for(let x=h0;x<h1;x++)tc+=`<div>${x}:00</div>`;h+=tc+'</div>';
+ for(const k of ks){
+  let c='<div class="col">';for(let x=h0;x<h1;x++)c+='<div class="ln"></div>';
+  rows.filter(r=>r.d===k&&(branchView==='all'||r.b===branchView)).forEach(r=>{
+   const [hh,mm]=r.t.split(':').map(Number);const top=(hh-h0+mm/60)*HH+2;
+   c+=`<div class="ap ${ST[r.st]} ${r===fresh?'fresh':''}" style="top:${top}px;height:${HH*.75-4}px"><b>${r.t} ${esc(r.p)}${r.me?' ★':''}</b><span>${IC[r.s]||''}${r.ai?'AI · ':''}${multiBranch&&branchView==='all'?brN(r.b):r.s}</span></div>`;
+  });
+  h+=c+'</div>';
+ }
+ cal.innerHTML=h;renderRem();
+ setK('#k1',rows.length);setK('#k2',rows.filter(r=>r.ai).length);setK('#k3',rows.filter(r=>r.st==='ok').length);setK('#k4',tasks);
+ if(fresh){const ki=ks.indexOf(fresh.d);$('#calw').scrollTo({left:Math.max(0,46+ki*120-60),behavior:'smooth'})}
+}
+function renderRem(){
+ const RS={pend:['rPend','r-pend'],sent:['rSent','r-sent'],ok:['rOk','r-ok'],move:['rMove','r-move'],none:['rNone','r-none']};
+ const list=rows.filter(r=>r.st!=='done').slice().sort((a,b)=>a.t.localeCompare(b.t));
+ $('#remq').innerHTML=list.map(r=>{const st=RS[r.rem||'pend'];const lg=r.lang||'UA';return `<div class="rq"><b>${r.t}</b><span>${esc(r.p)}${r.me?' ★':''}<span class="lg ${lg!=='UA'?'i':''}">${lg}</span><br><small>${docN(r.d)} · ${IC[r.s]||''}</small></span><span class="chip ${st[1]}">${p(st[0])}</span></div>`}).join('');
+ const c=k=>list.filter(r=>(r.rem||'pend')===k).length;const sent=list.length-c('pend');
+ $('#remSum').textContent=sent?L(`надіслано ${sent} · підтвердили ${c('ok')} · перенесли ${c('move')} · мовчать ${c('none')}`,`отправлено ${sent} · подтвердили ${c('ok')} · перенесли ${c('move')} · молчат ${c('none')}`):'';
+}
+function renderCard(){
+ if(!patient||!appt||!appt.row){$('#card').innerHTML=`<span class="empty">${p('emptyCard')}</span>`;return}
+ const r=appt.row;
+ $('#card').innerHTML=[
+  [L('Пацієнт','Пациент'),`<b>${esc(patient.name)}</b>`],['Телефон',esc(patient.phone)],
+  [L('Запис','Запись'),`${docN(r.d)}, ${r.t}, ${dstr(tm)}`],multiBranch?[L('Філія','Филиал'),brA(r.b)]:null,
+  [L('Джерело','Источник'),`${IC[r.s]||''} ${r.s} · ${L('записав AI','записал AI')}`],
+  [L('Нагадування','Напоминания'),L('за 1 день і за 2 години','за 1 день и за 2 часа')],
+  [L('Історія','История'),patient.hist||L('новий пацієнт','новый пациент')]
+ ].filter(Boolean).map(([k,v])=>`<div><span class="k">${k}</span>${v}</div>`).join('');
+}
+function log(t){const li=document.createElement('li');li.innerHTML=`<time>${clock()}</time><span>${t}</span>`;$('#log').prepend(li)}
+function addTask(t,red){tasks++;const tk=$('#tasks');if(tasks===1)tk.innerHTML='';const d=document.createElement('div');d.className='task'+(red?' red':'');d.innerHTML=`<b>${clock()}</b> · ${t}`;tk.prepend(d);setK('#k4',tasks);notify(L('Нова задача адміністратору','Новая задача администратору'))}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function notify(text){
+ if(window.innerWidth<=1000&&!mobileCrm&&!auto){$('#dot').classList.add('show');const t=$('#toast');t.textContent=text+' →';t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+ else if(window.innerWidth<=1000&&!mobileCrm)$('#dot').classList.add('show');
+}
+$('#toast').onclick=()=>{show('crm');$('#toast').classList.remove('show')};
+function show(w,noScroll){
+ mobileCrm=w==='crm';
+ $('#pChat').classList.toggle('vis',!mobileCrm);$('#pCrm').classList.toggle('vis',mobileCrm);
+ $('#tChat').classList.toggle('on',!mobileCrm);$('#tCrm').classList.toggle('on',mobileCrm);
+ if(mobileCrm)$('#dot').classList.remove('show');
+ if(!noScroll&&window.innerWidth<=1000)toTop();
+ if(!mobileCrm)scroll();
+}
+$('#tChat').onclick=()=>show('chat');$('#tCrm').onclick=()=>show('crm');
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function toTop(){const y=$('.grid').getBoundingClientRect().top+window.scrollY-$('.tabs').offsetHeight-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+function scroll(){msgs.scrollTop=msgs.scrollHeight}
+function add(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;const s=document.createElement('small');s.textContent=clock();d.appendChild(s);msgs.appendChild(d);scroll();return d}
+function sys(t,cls){const d=document.createElement('div');d.className='sys '+(cls||'');d.textContent=t;msgs.appendChild(d);scroll()}
+async function bot(text,delay){
+ busy=true;const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(ty);scroll();
+ await wait(delay||Math.min(1500,550+text.length*7));ty.remove();add('bot',text);busy=false;
+}
+function buttons(list){curBtns=list;qr.innerHTML='';list.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(busy||flow||auto)return;choose(label,fn)};qr.appendChild(b)})}
+function choose(label,fn){qr.innerHTML='';add('me',label);return run(fn)}
+async function run(fn){flow++;try{await fn()}finally{flow--}}
+const MAIN=()=>[[L('📅 Записатися','📅 Записаться'),()=>book()],[L('💰 Ціни','💰 Цены'),prices],[L('📍 Адреси і графік','📍 Адреса и график'),addr]];
+
+async function start(){
+ await bot(L(`Вітаю! Я AI-адміністратор ${T(C.name)} 👋\nДопоможу записатися до лікаря, підкажу ціни і вільний час.\n\nЩо вас цікавить? Можна натиснути кнопку або просто написати своїми словами.`,`Здравствуйте! Я AI-администратор ${T(C.name)} 👋\nПомогу записаться к врачу, подскажу цены и свободное время.\n\nЧто вас интересует? Можно нажать кнопку или просто написать своими словами.`),900);
+ buttons(MAIN());step='start';
+}
+async function prices(){
+ const list=Object.keys(C.docs).map(k=>`• ${docN(k)}: ${T(C.docs[k].price)}`).join('\n');
+ await bot(L(`Ціни:\n${list}\n\nЗаписати вас?`,`Цены:\n${list}\n\nЗаписать вас?`));
+ buttons([[L('Так, записатися','Да, записаться'),()=>book()],[L('Адреси і графік','Адреса и график'),addr]]);
+}
+async function addr(){
+ const a=C.branches.map(b=>`• ${brA(b.id)}`).join('\n');
+ await bot(L(`Наші адреси:\n${a}\n\nГрафік: ${T(C.workTime)}.\n\nХочете одразу записатися?`,`Наши адреса:\n${a}\n\nГрафик: ${T(C.workTime)}.\n\nХотите сразу записаться?`));
+ buttons([[L('Записатися','Записаться'),()=>book()],[L('Ціни','Цены'),prices]]);
+}
+async function book(pre){
+ if(pre&&C.docs[pre])return pick(pre);
+ step='doctor';
+ await bot(L('До якого лікаря вас записати?','К какому врачу вас записать?'));
+ buttons(Object.keys(C.docs).map(k=>[docN(k),()=>pick(k)]));
+}
+async function pick(k,urgent){
+ sel.d=k;
+ if(multiBranch){
+  step='branch';
+  await bot(L(`${docN(k)}. Вартість: ${T(C.docs[k].price)}.\n\nУ якій філії вам зручніше?`,`${docN(k)}. Стоимость: ${T(C.docs[k].price)}.\n\nВ каком филиале вам удобнее?`));
+  buttons(C.branches.map(b=>[T(b.n),()=>slots(b.id,urgent)]));
+ }else await slots(C.branches[0].id,urgent,true);
+}
+async function slots(bid,urgent,withPrice){
+ sel.b=bid;step='slot';const d=C.docs[sel.d];
+ const head=withPrice?L(`${docN(sel.d)}, ${T(d.dr)}. Вартість: ${T(d.price)}.\n\n`,`${docN(sel.d)}, ${T(d.dr)}. Стоимость: ${T(d.price)}.\n\n`):'';
+ await bot(head+L(`${multiBranch?brA(bid)+'. ':''}Вільні вікна у ${T(d.dr)} на ${tmStr()}:`,`${multiBranch?brA(bid)+'. ':''}Свободные окна у ${T(d.dr)} на ${tmStr()}:`));
+ buttons(d.slots.map(x=>[x,()=>slot(x)]).concat([[L('Інший день','Другой день'),otherDay]]));
+}
+async function otherDay(){
+ await bot(L('Звісно, післязавтра теж є вікна. Але в демо покажу запис на завтра, щоб було видно в розкладі 🙂','Конечно, послезавтра тоже есть окна. Но в демо покажу запись на завтра, чтобы было видно в расписании 🙂'));
+ buttons(C.docs[sel.d].slots.map(s=>[s,()=>slot(s)]));
+}
+async function slot(s){
+ appt={t:s};step='contact';
+ await bot(L(`Чудово, ${tmStr()} о ${s}. Як вас звати і який номер телефону? Можна одним повідомленням, наприклад: Олена 067 123 45 67`,`Отлично, ${tmStr()} в ${s}. Как вас зовут и какой номер телефона? Можно одним сообщением, например: Елена 067 123 45 67`));
+ buttons([[L('📱 Надіслати контакт','📱 Отправить контакт'),()=>contact(L('Олена','Елена'),'+380 67 123 45 67')]]);
+}
+function parseContact(t){
+ const ph=(t.match(/(\+?\d[\d\s\-()]{8,}\d)/)||[])[1];
+ const name=t.replace(ph||'','').replace(/[,.;:!]/g,' ').trim().split(/\s+/).filter(w=>/^[A-Za-zА-Яа-яІіЇїЄєҐґЁё'ʼ-]{2,}$/.test(w)&&!/^(мене|звати|меня|зовут|це|это|мій|мой|номер|телефон|тел)$/i.test(w))[0];
+ return {name:name?name[0].toUpperCase()+name.slice(1):L('Пацієнт','Пациент'),phone:ph?ph.replace(/\s+/g,' '):L('не вказано','не указан')};
+}
+async function contact(name,phone){
+ patient={name,phone};const d=C.docs[sel.d];
+ const row={t:appt.t,p:name,d:sel.d,b:sel.b,s:channel,st:'new',ai:1,me:1};rows.push(row);appt.row=row;
+ await bot(L(`Готово ✅ Записала вас:\n${docN(sel.d)}, ${T(d.dr)}\n${tmStr()}, ${appt.t}\n${multiBranch?'📍 '+brA(sel.b)+'\n':''}${d.extra?'\n'+T(d.extra)+'\n':''}\nЗа день до візиту надішлю нагадування. Якщо плани зміняться, просто напишіть сюди.`,`Готово ✅ Записала вас:\n${docN(sel.d)}, ${T(d.dr)}\n${tmStr()}, ${appt.t}\n${multiBranch?'📍 '+brA(sel.b)+'\n':''}${d.extra?'\n'+T(d.extra)+'\n':''}\nЗа день до визита пришлю напоминание. Если планы изменятся, просто напишите сюда.`));
+ if(branchView!=='all'&&branchView!==sel.b){branchView=sel.b;renderBr()}
+ renderCal(row);renderCard();
+ log(L(`AI створив запис: <b>${esc(name)}</b> → ${docN(sel.d)}, ${appt.t}${multiBranch?' ('+brN(sel.b)+')':''} · ${channel}`,`AI создал запись: <b>${esc(name)}</b> → ${docN(sel.d)}, ${appt.t}${multiBranch?' ('+brN(sel.b)+')':''} · ${channel}`));
+ log(L('Заплановано нагадування за 1 день і за 2 години','Запланированы напоминания за 1 день и за 2 часа'));
+ notify(L('У CRM зʼявився новий запис','В CRM появилась новая запись'));
+ sys(L('Подивіться в CRM: запис уже в розкладі','Посмотрите в CRM: запись уже в расписании'));
+ step='booked';
+ buttons([[L('⏭ Нагадування за день','⏭ Напоминание за день'),remind],[L('Почати спочатку','Начать сначала'),restart]]);
+}
+async function remind(){
+ sys(L(`${dstr(now)}, 10:00 · AI надсилає нагадування`,`${dstr(now)}, 10:00 · AI отправляет напоминание`));
+ await wait(400);
+ const r=appt.row,dd=C.docs[r.d];
+ await bot(L(`${patient.name}, нагадуємо: ${tmStr()} о ${r.t} у вас прийом. ${docN(r.d)}, ${T(dd.dr)}${multiBranch?', '+brA(r.b):''}.\n\nПідтверджуєте візит?`,`${patient.name}, напоминаем: ${tmStr()} в ${r.t} у вас приём. ${docN(r.d)}, ${T(dd.dr)}${multiBranch?', '+brA(r.b):''}.\n\nПодтверждаете визит?`));
+ r.st='wait';r.rem='sent';renderCal();log(L(`Надіслано нагадування: ${esc(patient.name)}`,`Отправлено напоминание: ${esc(patient.name)}`));notify(L('Статус: очікує підтвердження','Статус: ждёт подтверждения'));
+ step='remind';
+ buttons([[L('✅ Підтверджую','✅ Подтверждаю'),confirmV],[L('🔁 Потрібно перенести','🔁 Нужно перенести'),move]]);
+}
+async function confirmV(){
+ await bot(L('Дякуємо! Чекаємо на вас 🙌 За 2 години до прийому надішлю ще коротке нагадування.','Спасибо! Ждём вас 🙌 За 2 часа до приёма пришлю ещё короткое напоминание.'));
+ appt.row.st='ok';appt.row.rem='ok';renderCal();log(L(`<b>${esc(patient.name)}</b> підтвердила візит`,`<b>${esc(patient.name)}</b> подтвердила визит`));notify(L('Пацієнт підтвердив візит','Пациент подтвердил визит'));
+ buttons([[L('⏭ Після візиту','⏭ После визита'),after],[L('Почати спочатку','Начать сначала'),restart]]);
+}
+async function move(){
+ await bot(L(`Без проблем. На ${tmStr()} ще вільно:`,`Без проблем. На ${tmStr()} ещё свободно:`));
+ buttons(C.docs[appt.row.d].alt.map(s=>[s,()=>moved(s)]));
+}
+async function moved(s){
+ const old=appt.row.t;appt.t=s;appt.row.t=s;appt.row.st='move';appt.row.rem='move';
+ await bot(L(`Перенесла ваш запис з ${old} на ${s} ✅ Нагадування теж перенесла.`,`Перенесла вашу запись с ${old} на ${s} ✅ Напоминание тоже перенесла.`));
+ renderCal(appt.row);renderCard();log(L(`AI переніс запис: ${old} → ${s}`,`AI перенёс запись: ${old} → ${s}`));notify(L('Запис перенесено','Запись перенесена'));
+ buttons([[L('⏭ Після візиту','⏭ После визита'),after],[L('Почати спочатку','Начать сначала'),restart]]);
+}
+async function after(){
+ sys(L(`${dstr(tm)} · після візиту`,`${dstr(tm)} · после визита`));
+ appt.row.st='done';renderCal();log(L(`Візит завершено: ${esc(patient.name)}`,`Визит завершён: ${esc(patient.name)}`));
+ await wait(400);
+ await bot(L(`${patient.name}, дякуємо, що обрали ${T(C.name)}! Як вам візит? Оцініть, будь ласка, від 1 до 5`,`${patient.name}, спасибо, что выбрали ${T(C.name)}! Как вам визит? Оцените, пожалуйста, от 1 до 5`));
+ buttons([['⭐ 5',()=>rate(5)],['⭐ 4',()=>rate(4)],['⭐ 3',()=>rate(3)],['⭐ 2',()=>rate(2)]]);
+}
+async function rate(n){
+ if(n>=4){
+  await bot(L('Дуже приємно, дякуємо! 💚 Будемо вдячні за короткий відгук у Google, це допомагає іншим пацієнтам знайти нас.','Очень приятно, спасибо! 💚 Будем благодарны за короткий отзыв в Google, это помогает другим пациентам найти нас.'));
+  log(L(`Оцінка ${n}/5, пацієнту надіслано посилання на відгук у Google`,`Оценка ${n}/5, пациенту отправлена ссылка на отзыв в Google`));
+ }else{
+  await bot(L('Нам шкода, що візит не був ідеальним. Я передала ваш відгук керівнику клініки, з вами звʼяжуться сьогодні.','Нам жаль, что визит не был идеальным. Я передала ваш отзыв руководителю клиники, с вами свяжутся сегодня.'));
+  addTask(L(`Оцінка ${n}/5 від ${esc(patient.name)}. Звʼязатися сьогодні`,`Оценка ${n}/5 от ${esc(patient.name)}. Связаться сегодня`),true);
+ }
+ await wait(700);
+ sys(L('через 6 місяців','через 6 месяцев'));
+ await bot(`${patient.name}, ${T(C.react)}`);
+ patient.hist=L(`1 візит, оцінка ${n}/5`,`1 визит, оценка ${n}/5`);renderCard();
+ log(L('AI нагадав про повторний візит (через 6 місяців)','AI напомнил о повторном визите (через 6 месяцев)'));
+ sys(L('Кінець сценарію. Напишіть своє питання або спробуйте пропущений дзвінок','Конец сценария. Напишите свой вопрос или попробуйте пропущенный звонок'));
+ buttons([[L('Почати спочатку','Начать сначала'),restart]]);
+}
+async function missedCall(){
+ channel='Viber';renderChan();
+ const num='+380 67 *** 21 46';
+ sys(L(`📞 Пропущений дзвінок · ${num} · ${clock()}`,`📞 Пропущенный звонок · ${num} · ${clock()}`),'call');
+ log(L(`Пропущений дзвінок ${num}. AI написав пацієнту у Viber`,`Пропущенный звонок ${num}. AI написал пациенту в Viber`));
+ addTask(L(`Пропущений дзвінок ${num}. AI вже написав у Viber, перевірити відповідь`,`Пропущенный звонок ${num}. AI уже написал в Viber, проверить ответ`));
+ await wait(500);
+ await bot(L(`Добрий день! Ви щойно телефонували в ${T(C.name)}, ми не встигли взяти слухавку 🙏\nЧим можемо допомогти? Можу одразу записати вас.`,`Добрый день! Вы только что звонили в ${T(C.name)}, мы не успели взять трубку 🙏\nЧем можем помочь? Могу сразу записать вас.`));
+ buttons([[L('Хочу записатися','Хочу записаться'),()=>book()]].concat(KEY==='dk'?[[L('Болить зуб','Болит зуб'),urgentFlow],[L('Записати дитину','Записать ребёнка'),()=>book('kids')]]:[[L('Ціни','Цены'),prices]]));
+}
+function addRtl(cls,text){const d=add(cls,text);d.classList.add('rtl');d.dir='rtl';return d}
+async function botRtl(text){busy=true;const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(ty);scroll();await wait(1100);ty.remove();addRtl('bot',text);busy=false}
+let batchDone=false;
+async function batchRemind(){
+ if(batchDone)return;batchDone=true;$('#remindAll').disabled=true;
+ const list=rows.filter(r=>r.st!=='done').sort((a,b)=>a.t.localeCompare(b.t));
+ sys(L(`🔔 ${dstr(now)}, 18:00 · AI розсилає нагадування всім пацієнтам на завтра`,`🔔 ${dstr(now)}, 18:00 · AI рассылает напоминания всем пациентам на завтра`));
+ log(L(`AI розіслав ${list.length} нагадувань на завтра, кожному його мовою`,`AI разослал ${list.length} напоминаний на завтра, каждому на его языке`));
+ for(const r of list){if(r.rem==='ok'||r.rem==='move')continue;r.rem='sent';if(r.st==='new')r.st='wait';renderCal();await wait(200)}
+ notify(L('Нагадування розіслано','Напоминания разосланы'));
+ await wait(700);
+ const outs=['ok','ok','move','ok','none','ok','ok'];
+ let i=0;
+ for(const r of list){
+  if(r.rem==='ok'||r.rem==='move')continue;
+  const o=r.me?'ok':(r.out||outs[i++%outs.length]);
+  if(r.lang==='AR'){
+   sys(L(`${r.p} отримує нагадування рідною мовою, арабською`,`${r.p} получает напоминание на родном языке, арабском`));
+   await botRtl(`مرحباً ${r.arName||''}! نذكّرك بموعدك غداً الساعة ⁦${r.t}⁩ في ⁦${T(C.name)}⁩.\nهل تؤكد حضورك؟`);
+   await wait(600);addRtl('me','نعم، سأحضر ✅');await wait(400);
+   await botRtl('شكراً لك! نحن في انتظارك 🙌');
+   sys(L(`Переклад: «нагадуємо про візит завтра о ${r.t}, підтверджуєте?» → «так, прийду»`,`Перевод: «напоминаем о визите завтра в ${r.t}, подтверждаете?» → «да, приду»`));
+   r.rem='ok';r.st='ok';log(L(`${esc(r.p)} підтвердив візит (арабською)`,`${esc(r.p)} подтвердил визит (на арабском)`));
+  }else if(o==='ok'){r.rem='ok';r.st='ok'}
+  else if(o==='move'){const d=C.docs[r.d];const alt=d.alt.concat(d.slots).find(t=>t!==r.t&&!rows.some(x=>x!==r&&x.d===r.d&&x.t===t))||d.alt[0];log(L(`${esc(r.p)} переніс запис ${r.t} → ${alt} сам, у чаті`,`${esc(r.p)} перенёс запись ${r.t} → ${alt} сам, в чате`));r.t=alt;r.rem='move';r.st='move'}
+  else{r.rem='none'}
+  renderCal();await wait(380);
+ }
+ const none=list.filter(r=>r.rem==='none');
+ if(none.length){await wait(500);sys(L('через 2 години','через 2 часа'));for(const r of none)addTask(L(`${esc(r.p)} не підтвердив(ла) візит на ${r.t} (${docN(r.d)}). Зателефонувати`,`${esc(r.p)} не подтвердил(а) визит на ${r.t} (${docN(r.d)}). Позвонить`),true)}
+ const c=k=>list.filter(r=>r.rem===k).length;
+ sys(L(`Підсумок: підтвердили ${c('ok')}, перенесли ${c('move')}, без відповіді ${c('none')}. Адміністратор дзвонить тільки ${c('none')===1?'одному пацієнту':c('none')+' пацієнтам'}`,`Итог: подтвердили ${c('ok')}, перенесли ${c('move')}, без ответа ${c('none')}. Администратор звонит только ${c('none')===1?'одному пациенту':c('none')+' пациентам'}`));
+ notify(L('Підсумок нагадувань у CRM','Итог напоминаний в CRM'));
+}
+$('#remindAll').onclick=()=>{if(busy||flow||auto||batchDone)return;qr.innerHTML='';show('chat');run(batchRemind)};
+async function urgentFlow(){await bot(T(C.urgentTxt));return pick(C.urgent,true)}
+async function restart(){
+ rows=rows.filter(r=>!r.me);patient=null;appt=null;renderCal();renderCard();
+ sys(L('Новий діалог','Новый диалог'));await start();
+}
+const RU=/[ыэъё]|здравств|сколько|можно|хочу запис|пожалуйста|спасибо|скажите|нужно|когда/i;
+async function free(t){
+ const l=' '+t.toLowerCase()+' ';
+ if(RU.test(l)&&lang!=='ru'&&!auto){lang='ru';applyLang()}
+ if(step==='contact'){const c=parseContact(t);return contact(c.name,c.phone)}
+ if(step==='slot'){const m=l.match(/(\d{1,2})[:.]?(\d{2})?/);if(m){const h=m[1].padStart(2,'0');const d=C.docs[sel.d];const s=d.slots.concat(d.alt).find(x=>x.startsWith(h));if(s)return slot(s)}}
+ if(/103|задиха|втрат.*свідом|потер.*созн|кровотеч|набряк обличчя|отёк лица|отек лица/.test(l)){await bot(L('Якщо стан важкий, будь ласка, негайно телефонуйте 103. Я адміністратор і не можу оцінити ваш стан.','Если состояние тяжёлое, пожалуйста, немедленно звоните 103. Я администратор и не могу оценить ваше состояние.'));addTask(L(`Можливий невідкладний стан: «${esc(t)}». Терміново передзвонити`,`Возможно неотложное состояние: «${esc(t)}». Срочно перезвонить`),true);return}
+ if(/перенес|не встиг|не зможу|не успе|не смогу/.test(l)&&appt&&appt.row)return move();
+ if(C.painKw.test(l))return urgentFlow();
+ for(const k of (C.kwOrder||Object.keys(C.docs)))if(C.docs[k].kw.test(l))return book(k);
+ if(/скільки|ціна|ціни|вартість|коштує|прайс|сколько|цена|цены|стоит|стоимость/.test(l))return prices();
+ if(/адрес|де ви|де знаход|графік|працюєте|години|где|график|работаете|часы|філі|филиал/.test(l))return addr();
+ if(/запис|прийом|приём|прием|лікар|врач|візит|визит/.test(l))return book();
+ if(/^\s*(привіт|вітаю|добр|здравст|hello|hi|доброго)/.test(l)){await bot(L('Вітаю! Чим можу допомогти?','Здравствуйте! Чем могу помочь?'));return buttons(MAIN())}
+ if(/дякую|спасибі|спасибо/.test(l)){await bot(L('Будь ласка! Якщо щось потрібно, пишіть 🙂','Пожалуйста! Если что-то нужно, пишите 🙂'));return buttons(MAIN())}
+ await bot(L('Це питання краще уточнити в адміністратора, щоб не дати вам неточну відповідь. Я вже передала його, вам напишуть сюди протягом 15 хвилин.\n\nА поки можу записати вас або підказати ціни.','Этот вопрос лучше уточнить у администратора, чтобы не дать вам неточный ответ. Я уже передала его, вам напишут сюда в течение 15 минут.\n\nА пока могу записать вас или подсказать цены.'));
+ addTask(L(`Питання від пацієнта (${channel}): «${esc(t)}»`,`Вопрос от пациента (${channel}): «${esc(t)}»`));
+ log(L('AI передав питання адміністратору','AI передал вопрос администратору'));
+ buttons(MAIN());
+}
+$('#form').onsubmit=e=>{e.preventDefault();const t=inp.value.trim();if(!t||busy||flow||auto)return;inp.value='';qr.innerHTML='';add('me',t);run(()=>free(t))};
+$('#missed').onclick=()=>{if(busy||flow||auto)return;qr.innerHTML='';show('chat');run(missedCall)};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;applyLang();if(!flow&&!auto&&!busy&&step==='start')buttons(MAIN())});
+
+const idle=async()=>{while(busy||flow)await wait(120)};
+function chk(){if(!auto)throw 'stop'}
+async function press(match){
+ await idle();await wait(1000);chk();
+ const pair=curBtns.find(x=>x[0].includes(match))||curBtns[0];
+ const b=[...qr.querySelectorAll('button')].find(x=>x.textContent===pair[0]);
+ if(b){b.classList.add('press');await wait(380)}
+ chk();choose(pair[0],pair[1]);await wait(60);
+}
+async function typeIt(text){
+ await idle();await wait(800);chk();
+ for(const ch of text){chk();inp.value+=ch;await wait(26)}
+ await wait(300);inp.value='';qr.innerHTML='';add('me',text);run(()=>free(text));await wait(60);
+}
+async function peek(ms,target){
+ await idle();
+ if(window.innerWidth>1000){await wait(Math.min(ms,1600));return}
+ await wait(500);chk();show('crm',true);
+ const el=$(target||'#calw');el.scrollIntoView({behavior:'smooth',block:'center'});
+ await wait(ms);chk();show('chat',true);toTop();
+}
+async function autoplay(){
+ auto=true;applyLang();$('#missed').disabled=true;$('#remindAll').disabled=true;
+ try{
+  sys(L('▶ Демо: пацієнт пише ввечері, коли адміністраторів уже немає','▶ Демо: пациент пишет вечером, когда администраторов уже нет'));
+  await typeIt(T(C.auto.first));
+  if(multiBranch)await press(T(C.branches[0].n));
+  await press(C.docs[C.urgent].slots[0]);
+  await typeIt(L('Олена 067 123 45 67','Елена 067 123 45 67'));
+  await peek(3400);
+  await press('⏭');
+  await peek(1800);
+  if(C.batch){
+   await press('✅');
+   await idle();await wait(900);chk();
+   qr.innerHTML='';await run(batchRemind);
+   await peek(4500,'#remBox');
+  }else{
+   await press('🔁');
+   await press(C.docs[C.urgent].alt[0]);
+   await peek(2200);
+  }
+  await typeIt(T(C.auto.q));
+  await peek(2400,'#tasks');
+  await idle();await wait(1000);chk();
+  qr.innerHTML='';await run(missedCall);
+  await peek(2400,'#tasks');
+  await idle();await wait(600);
+  sys(L('Кінець демо. Тепер спробуйте самі: напишіть будь-що як пацієнт','Конец демо. Теперь попробуйте сами: напишите что угодно как пациент'));
+ }catch(e){}
+ auto=false;$('#missed').disabled=false;$('#remindAll').disabled=batchDone;applyLang();
+}
+$('#play').onclick=async()=>{
+ if(auto){auto=false;$('#play').textContent=p('play');return}
+ if(busy||flow)await idle();
+ msgs.innerHTML='';qr.innerHTML='';tasks=0;$('#log').innerHTML='';rows=seedRows();batchDone=false;$('#remindAll').disabled=false;patient=null;appt=null;channel='Instagram';branchView='all';step='start';
+ auto=true;applyLang();show('chat',true);
+ if(window.innerWidth<=1000)toTop();else $('.grid').scrollIntoView({behavior:'smooth',block:'start'});
+ log(L('AI-адміністратор онлайн','AI-администратор онлайн'));
+ await bot(L(`Вітаю! Я AI-адміністратор ${T(C.name)} 👋 Допоможу записатися до лікаря, підкажу ціни і вільний час.`,`Здравствуйте! Я AI-администратор ${T(C.name)} 👋 Помогу записаться к врачу, подскажу цены и свободное время.`),600);
+ autoplay();
+};
+
+applyLang();
+log(L(`AI-адміністратор онлайн, бачить розклад ${Object.keys(C.docs).length} лікарів${multiBranch?' у '+C.branches.length+' філіях':''}`,`AI-администратор онлайн, видит расписание ${Object.keys(C.docs).length} врачей${multiBranch?' в '+C.branches.length+' филиалах':''}`));
+start();
+})();
+</script>
+</body>
+</html>

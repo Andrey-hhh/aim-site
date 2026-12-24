@@ -125,6 +125,7 @@ h1 span+span{color:var(--acc)}
 .cta h3{font-size:21px;font-weight:800;margin-bottom:6px}.cta p{color:var(--mut);font-size:14.5px;line-height:1.5;max-width:600px}
 .btn{display:inline-block;background:var(--acc);color:#06130c;font-weight:800;font-size:15px;padding:13px 20px;border-radius:12px}
 footer{color:var(--mut);font-size:12.5px;padding:0 0 30px;line-height:1.6}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}#remSum{font-size:12px;color:var(--mut)}.rq{display:grid;grid-template-columns:46px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #1c2633;font-size:13px;animation:pop .3s ease}.rq:last-child{border-bottom:0}.rq small{color:var(--mut);font-size:11.5px}.lg{font-size:10px;font-weight:800;border:1px solid var(--line);border-radius:5px;padding:1px 4px;color:var(--mut);margin-left:6px;vertical-align:1px}.lg.i{color:var(--warn);border-color:#4a3c1c}.r-pend{background:#1d242e;color:var(--mut)}.r-sent{background:#1c3550;color:#8fc0f5}.r-ok{background:#173a29;color:var(--acc)}.r-move{background:#2e2540;color:#b9a1f0}.r-none{background:#3a1b19;color:#f19a91}.bot.rtl{direction:rtl;text-align:right}.me.rtl{direction:rtl}
 .hint{display:none;font-size:11.5px;color:var(--mut);margin:-4px 0 8px}
 @media(max-width:1000px){
  .grid{grid-template-columns:1fr}
@@ -160,6 +161,7 @@ footer{color:var(--mut);font-size:12.5px;padding:0 0 30px;line-height:1.6}
  </div>
  <div class="ctrl">
   <button class="play" id="play"></button>
+  <button class="ghost" id="remindAll"></button>
   <button class="ghost" id="missed"></button>
  </div>
 </section>
@@ -199,6 +201,7 @@ footer{color:var(--mut);font-size:12.5px;padding:0 0 30px;line-height:1.6}
   <div class="hint" data-k="scrollHint"></div>
   <div class="calw" id="calw"><div class="cal" id="cal"></div></div>
   <div class="legend" id="legend"></div>
+  <div class="box" id="remBox" style="margin-bottom:14px"><div class="sechead"><div class="sec" data-k="remQ"></div><span class="src" id="remSum"></span></div><div id="remq"></div></div>
   <div class="cols">
    <div class="box"><div class="sec" style="margin-bottom:8px" data-k="card"></div><div id="card" class="card-p"></div></div>
    <div class="box"><div class="sec" style="margin-bottom:8px" data-k="tasks"></div><div id="tasks"></div></div>
@@ -227,7 +230,7 @@ footer{color:var(--mut);font-size:12.5px;padding:0 0 30px;line-height:1.6}
 (()=>{
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
-const KEY=(qs.get('c')||(/\/dk\/?/.test(location.pathname)?'dk':'demo'));
+const _pm=location.pathname.match(/demo\/([a-z]+)\//);const KEY=(qs.get('c')||(_pm&&_pm[1]!=='clinic'?_pm[1]:'demo'));
 let lang=qs.get('l')==='ru'?'ru':'ua';
 const L=(ua,ru)=>lang==='ru'&&ru!=null?ru:ua;
 const T=o=>o==null?'':(typeof o==='string'?o:(o[lang]||o.ua));
@@ -260,8 +263,36 @@ const CONFIGS={
   seed:[{t:'09:00',p:'Ірина К.',d:'uzd',s:'Телефон',st:'ok'},{t:'10:00',p:'Максим Д.',d:'ped',s:'Instagram',st:'wait',ai:1},{t:'14:00',p:'Світлана Р.',d:'ter',s:'Telegram',st:'new',ai:1},{t:'16:30',p:'Олег П.',d:'gyn',s:'Сайт',st:'new'},{t:'12:00',p:'Анна В.',d:'ped',s:'Viber',st:'ok',ai:1}],
   auto:{first:{ua:'Добрий день! Сильно болить горло і температура, можна до лікаря завтра?',ru:'Добрый день! Сильно болит горло и температура, можно к врачу завтра?'},q:{ua:'а у вас є паркінг?',ru:'а у вас есть парковка?'}}
  },
+ id:{
+  name:{ua:'I.D. Clinic',ru:'I.D. Clinic'},short:'ID',batch:1,forWhom:'× I.D. Clinic',tag:'Демо для I.D. Clinic',cta:{ua:'Так може працювати I.D. Clinic',ru:'Так может работать I.D. Clinic'},
+  note:{ua:'Демо-концепт для I.D. Clinic. Лікарі, ціни (позначені *) і пацієнти умовні. У реальному проєкті нагадування і запис працюють з вашим розкладом і прайсом, українською, англійською та арабською.',ru:'Демо-концепт для I.D. Clinic. Врачи, цены (отмечены *) и пациенты условные. В реальном проекте напоминания и запись работают с вашим расписанием и прайсом, на украинском, английском и арабском.'},
+  hours:[9,18],
+  branches:[{id:'kr',n:{ua:'Крюківщина',ru:'Крюковщина'},addr:{ua:'Крюківщина, вул. Перемоги, 38',ru:'Крюковщина, ул. Победы, 38'}}],
+  workTime:{ua:'пн-пт 9:00-18:00, сб 10:00-16:00, нд вихідний',ru:'пн-пт 9:00-18:00, сб 10:00-16:00, вс выходной'},
+  docs:{
+   uzd:{n:{ua:'УЗД-діагностика',ru:'УЗИ-диагностика'},dr:{ua:'д-р Кравець Т.',ru:'д-р Кравец Т.'},price:{ua:'від 700 грн*',ru:'от 700 грн*'},slots:['09:00','11:30','15:00'],alt:['13:00','16:30'],kw:/узд|узи|ультразв/},
+   gyn:{n:{ua:'Гінеколог',ru:'Гинеколог'},dr:{ua:'д-р Олійник Н.',ru:'д-р Олейник Н.'},price:{ua:'консультація від 900 грн*',ru:'консультация от 900 грн*'},slots:['10:00','12:30','16:00'],alt:['14:00','17:00'],kw:/гінеколог|гинеколог|вагітн|беремен/},
+   repro:{n:{ua:'Репродуктолог',ru:'Репродуктолог'},dr:{ua:'д-р Захарченко І.',ru:'д-р Захарченко И.'},price:{ua:'консультація від 1 200 грн*',ru:'консультация от 1 200 грн*'},slots:['10:30','13:30','17:00'],alt:['12:00','15:30'],kw:/репрод|екз|эко|ivf|безпліддя|бесплодие|планув|планир/,extra:{ua:'На першу консультацію візьміть, будь ласка, результати попередніх обстежень, якщо вони є.',ru:'На первую консультацию возьмите, пожалуйста, результаты предыдущих обследований, если они есть.'}},
+   cosm:{n:{ua:'Косметолог',ru:'Косметолог'},dr:{ua:'Мороз А.',ru:'Мороз А.'},price:{ua:'від 1 000 грн*',ru:'от 1 000 грн*'},slots:['11:00','14:30','16:30'],alt:['12:30','17:00'],kw:/космет|ботокс|філер|филлер|шкір|кожа|обличч|лица|пілінг|пилинг/},
+   ped:{n:{ua:'Педіатр',ru:'Педиатр'},dr:{ua:'д-р Савченко О.',ru:'д-р Савченко О.'},price:{ua:'від 700 грн*',ru:'от 700 грн*'},slots:['09:30','12:00','15:30'],alt:['11:00','17:00'],kw:/педіатр|педиатр|дитин|ребен|сина|сына| син | сын |доньк|доч|малюк|малыш/}
+  },
+  kwOrder:['repro','uzd','cosm','ped','gyn'],
+  urgent:'uzd',painKw:/болить|біль|болит|боль|тягне|тянет/,
+  urgentTxt:{ua:'Співчуваю. Найближче вікно на УЗД завтра о 9:00, першим пацієнтом. Якщо біль сильний або різко посилюється, будь ласка, телефонуйте 103.',ru:'Сочувствую. Ближайшее окно на УЗИ завтра в 9:00, первым пациентом. Если боль сильная или резко усиливается, пожалуйста, звоните 103.'},
+  react:{ua:'минуло пів року після вашого візиту. Рекомендуємо плановий check-up, щоб усе було під контролем. Підібрати зручний час?',ru:'прошло полгода после вашего визита. Рекомендуем плановый check-up, чтобы всё было под контролем. Подобрать удобное время?'},
+  seed:[
+   {t:'09:00',p:'Марина Т.',d:'gyn',s:'Телефон',st:'new',out:'ok'},
+   {t:'10:00',p:'Ahmad K.',d:'repro',s:'Instagram',st:'new',ai:1,lang:'AR',arName:'أحمد'},
+   {t:'13:00',p:'Оксана Л.',d:'uzd',s:'Сайт',st:'new',ai:1,out:'ok'},
+   {t:'11:00',p:'Ірина В.',d:'ped',s:'Viber',st:'new',ai:1,out:'ok'},
+   {t:'15:00',p:'Наталія Б.',d:'cosm',s:'Telegram',st:'new',out:'move'},
+   {t:'14:30',p:'Олена Д.',d:'gyn',s:'Instagram',st:'new',ai:1,out:'none'},
+   {t:'11:30',p:'Sarah W.',d:'gyn',s:'Сайт',st:'new',ai:1,lang:'EN',out:'ok'}
+  ],
+  auto:{first:{ua:'Добрий вечір! Тягне внизу живота, хочу зробити УЗД. Можна завтра?',ru:'Добрый вечер! Тянет внизу живота, хочу сделать УЗИ. Можно завтра?'},q:{ua:'а консультації англійською проводите? чоловік іноземець',ru:'а консультации на английском проводите? муж иностранец'}}
+ },
  dk:{
-  name:{ua:'DK Family Clinic',ru:'DK Family Clinic'},short:'DK',forWhom:'× DK Family Clinic',
+  name:{ua:'DK Family Clinic',ru:'DK Family Clinic'},short:'DK',forWhom:'× DK Family Clinic',tag:'Демо для DK Family Clinic',h1b:{ua:'для стоматології',ru:'для стоматологии'},cta:{ua:'Так може працювати DK Family Clinic',ru:'Так может работать DK Family Clinic'},
   note:{ua:'Демо-концепт для DK Family Clinic. Лікарі, ціни (позначені *) і пацієнти умовні. У реальному проєкті AI працює з вашим прайсом, лікарями і розкладом обох філій.',ru:'Демо-концепт для DK Family Clinic. Врачи, цены (отмечены *) и пациенты условные. В реальном проекте AI работает с вашим прайсом, врачами и расписанием обоих филиалов.'},
   hours:[10,20],
   branches:[{id:'kyiv',n:{ua:'Київ, Лівий берег',ru:'Киев, Левый берег'},addr:{ua:'Київ, вул. Каховська, 62а',ru:'Киев, ул. Каховская, 62а'}},{id:'chn',n:{ua:'Чернігів',ru:'Чернигов'},addr:{ua:'Чернігів, вул. Стрілецька, 106',ru:'Чернигов, ул. Стрелецкая, 106'}}],
@@ -303,7 +334,7 @@ const P={
   f3t:'Менше неявок',f3p:'Нагадування за день і за 2 години, підтвердження в один дотик, перенос без дзвінка адміністратору.',
   f4t:'Складне передає людині',f4p:'Якщо питання медичне або нестандартне, AI не вигадує відповідь, а створює задачу адміністратору.',
   cta:'Хочете так само для своєї клініки?',ctaDk:'Так може працювати DK Family Clinic',ctaP:'За 20 хвилин у Zoom покажемо, як це ляже на ваші процеси, і назвемо ціну та терміни. Систему розгортаємо на вашому сервері, код і дані ваші.',ctaBtn:'Обговорити в Telegram',foot:'CRM, AI-боти та автоматизація',cases:'кейси і ціни',
-  todayL:'Сьогодні',schedL:'розклад на',legNew:'новий',legWait:'очікує підтвердження',legOk:'підтверджено',legMove:'перенесено',legDone:'візит завершено'},
+  remind:'🔔 Розіслати нагадування',remQ:'Нагадування на завтра',rPend:'чекає розсилки',rSent:'надіслано',rOk:'підтвердив',rMove:'переніс',rNone:'мовчить → дзвінок',todayL:'Сьогодні',schedL:'розклад на',legNew:'новий',legWait:'очікує підтвердження',legOk:'підтверджено',legMove:'перенесено',legDone:'візит завершено'},
  ru:{tg:'Написать в Telegram',tag:'Интерактивное демо',h1a:'AI-администратор и CRM',lead:'Напишите как пациент: спросите цену, запишитесь, перенесите запись или задайте любой вопрос. Рядом видно, что в этот момент видит администратор в CRM. На телефоне это вкладка «CRM».',
   play:'▶ Смотреть демо (1 мин)',stop:'■ Остановить',missed:'📞 Пропущенный звонок',tabChat:'💬 Пациент',tabCrm:'🗂 CRM',online:'AI-администратор · онлайн 24/7',ph:'Напишите сообщение...',
   aiWorks:'AI работает',k1:'записей на завтра',k2:'из них записал AI',k3:'подтверждено',k4:'задач админу',sched:'Расписание на завтра',all:'Все филиалы',scrollHint:'← расписание листается вбок →',card:'Карточка пациента',tasks:'Задачи администратору',log:'Журнал событий',
@@ -313,10 +344,10 @@ const P={
   f3t:'Меньше неявок',f3p:'Напоминания за день и за 2 часа, подтверждение в одно касание, перенос без звонка администратору.',
   f4t:'Сложное передаёт человеку',f4p:'Если вопрос медицинский или нестандартный, AI не выдумывает ответ, а создаёт задачу администратору.',
   cta:'Хотите так же для своей клиники?',ctaDk:'Так может работать DK Family Clinic',ctaP:'За 20 минут в Zoom покажем, как это ляжет на ваши процессы, и назовём цену и сроки. Систему разворачиваем на вашем сервере, код и данные ваши.',ctaBtn:'Обсудить в Telegram',foot:'CRM, AI-боты и автоматизация',cases:'кейсы и цены',
-  todayL:'Сегодня',schedL:'расписание на',legNew:'новая',legWait:'ждёт подтверждения',legOk:'подтверждено',legMove:'перенесено',legDone:'визит завершён'}
+  remind:'🔔 Разослать напоминания',remQ:'Напоминания на завтра',rPend:'ждёт рассылки',rSent:'отправлено',rOk:'подтвердил',rMove:'перенёс',rNone:'молчит → звонок',todayL:'Сегодня',schedL:'расписание на',legNew:'новая',legWait:'ждёт подтверждения',legOk:'подтверждено',legMove:'перенесено',legDone:'визит завершён'}
 };
-if(KEY==='dk'){P.ua.tag='Демо для DK Family Clinic';P.ru.tag='Демо для DK Family Clinic'}
-P.ua.h1b=KEY==='dk'?'для стоматології':'для клініки';P.ru.h1b=KEY==='dk'?'для стоматологии':'для клиники';
+if(C.tag){P.ua.tag=C.tag;P.ru.tag=C.tag}
+P.ua.h1b=C.h1b?C.h1b.ua:'для клініки';P.ru.h1b=C.h1b?C.h1b.ru:'для клиники';
 const p=k=>P[lang][k];
 
 const WD={ua:['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'],ru:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота']};
@@ -342,8 +373,8 @@ function applyLang(){
  $('#note').textContent=T(C.note);$('#clinicName').textContent=T(C.name);$('#avatar').textContent=C.short;$('#forWhom').textContent=C.forWhom;
  $('#crmTitle').textContent=`CRM · ${T(C.name)}`;
  $('#today').textContent=`${p('todayL')} ${dstr(now)} · ${p('schedL')} ${dstr(tm)}`;
- $('#ctaH').textContent=KEY==='dk'?p('ctaDk'):p('cta');
- $('#play').textContent=auto?p('stop'):p('play');$('#missed').textContent=p('missed');
+ $('#ctaH').textContent=C.cta?T(C.cta):p('cta');
+ $('#play').textContent=auto?p('stop'):p('play');$('#missed').textContent=p('missed');$('#remindAll').textContent=p('remind');
  inp.placeholder=p('ph');
  $('#legend').innerHTML=[['legNew','#5B9BE6'],['legWait','#E8B04B'],['legOk','#4CC38A'],['legMove','#A98BF0'],['legDone','#56606c']].map(x=>`<span><i style="background:${x[1]}"></i>${p(x[0])}</span>`).join('');
  renderChan();renderBr();renderCal();renderCard();if(!tasks)$('#tasks').innerHTML=`<span class="empty">${p('emptyTasks')}</span>`;
@@ -371,9 +402,16 @@ function renderCal(fresh){
   });
   h+=c+'</div>';
  }
- cal.innerHTML=h;
+ cal.innerHTML=h;renderRem();
  setK('#k1',rows.length);setK('#k2',rows.filter(r=>r.ai).length);setK('#k3',rows.filter(r=>r.st==='ok').length);setK('#k4',tasks);
  if(fresh){const ki=ks.indexOf(fresh.d);$('#calw').scrollTo({left:Math.max(0,46+ki*120-60),behavior:'smooth'})}
+}
+function renderRem(){
+ const RS={pend:['rPend','r-pend'],sent:['rSent','r-sent'],ok:['rOk','r-ok'],move:['rMove','r-move'],none:['rNone','r-none']};
+ const list=rows.filter(r=>r.st!=='done').slice().sort((a,b)=>a.t.localeCompare(b.t));
+ $('#remq').innerHTML=list.map(r=>{const st=RS[r.rem||'pend'];const lg=r.lang||'UA';return `<div class="rq"><b>${r.t}</b><span>${esc(r.p)}${r.me?' ★':''}<span class="lg ${lg!=='UA'?'i':''}">${lg}</span><br><small>${docN(r.d)} · ${IC[r.s]||''}</small></span><span class="chip ${st[1]}">${p(st[0])}</span></div>`}).join('');
+ const c=k=>list.filter(r=>(r.rem||'pend')===k).length;const sent=list.length-c('pend');
+ $('#remSum').textContent=sent?L(`надіслано ${sent} · підтвердили ${c('ok')} · перенесли ${c('move')} · мовчать ${c('none')}`,`отправлено ${sent} · подтвердили ${c('ok')} · перенесли ${c('move')} · молчат ${c('none')}`):'';
 }
 function renderCard(){
  if(!patient||!appt||!appt.row){$('#card').innerHTML=`<span class="empty">${p('emptyCard')}</span>`;return}
@@ -484,13 +522,13 @@ async function remind(){
  await wait(400);
  const r=appt.row,dd=C.docs[r.d];
  await bot(L(`${patient.name}, нагадуємо: ${tmStr()} о ${r.t} у вас прийом. ${docN(r.d)}, ${T(dd.dr)}${multiBranch?', '+brA(r.b):''}.\n\nПідтверджуєте візит?`,`${patient.name}, напоминаем: ${tmStr()} в ${r.t} у вас приём. ${docN(r.d)}, ${T(dd.dr)}${multiBranch?', '+brA(r.b):''}.\n\nПодтверждаете визит?`));
- r.st='wait';renderCal();log(L(`Надіслано нагадування: ${esc(patient.name)}`,`Отправлено напоминание: ${esc(patient.name)}`));notify(L('Статус: очікує підтвердження','Статус: ждёт подтверждения'));
+ r.st='wait';r.rem='sent';renderCal();log(L(`Надіслано нагадування: ${esc(patient.name)}`,`Отправлено напоминание: ${esc(patient.name)}`));notify(L('Статус: очікує підтвердження','Статус: ждёт подтверждения'));
  step='remind';
  buttons([[L('✅ Підтверджую','✅ Подтверждаю'),confirmV],[L('🔁 Потрібно перенести','🔁 Нужно перенести'),move]]);
 }
 async function confirmV(){
  await bot(L('Дякуємо! Чекаємо на вас 🙌 За 2 години до прийому надішлю ще коротке нагадування.','Спасибо! Ждём вас 🙌 За 2 часа до приёма пришлю ещё короткое напоминание.'));
- appt.row.st='ok';renderCal();log(L(`<b>${esc(patient.name)}</b> підтвердила візит`,`<b>${esc(patient.name)}</b> подтвердила визит`));notify(L('Пацієнт підтвердив візит','Пациент подтвердил визит'));
+ appt.row.st='ok';appt.row.rem='ok';renderCal();log(L(`<b>${esc(patient.name)}</b> підтвердила візит`,`<b>${esc(patient.name)}</b> подтвердила визит`));notify(L('Пацієнт підтвердив візит','Пациент подтвердил визит'));
  buttons([[L('⏭ Після візиту','⏭ После визита'),after],[L('Почати спочатку','Начать сначала'),restart]]);
 }
 async function move(){
@@ -498,7 +536,7 @@ async function move(){
  buttons(C.docs[appt.row.d].alt.map(s=>[s,()=>moved(s)]));
 }
 async function moved(s){
- const old=appt.row.t;appt.t=s;appt.row.t=s;appt.row.st='move';
+ const old=appt.row.t;appt.t=s;appt.row.t=s;appt.row.st='move';appt.row.rem='move';
  await bot(L(`Перенесла ваш запис з ${old} на ${s} ✅ Нагадування теж перенесла.`,`Перенесла вашу запись с ${old} на ${s} ✅ Напоминание тоже перенесла.`));
  renderCal(appt.row);renderCard();log(L(`AI переніс запис: ${old} → ${s}`,`AI перенёс запись: ${old} → ${s}`));notify(L('Запис перенесено','Запись перенесена'));
  buttons([[L('⏭ Після візиту','⏭ После визита'),after],[L('Почати спочатку','Начать сначала'),restart]]);
@@ -536,6 +574,41 @@ async function missedCall(){
  await bot(L(`Добрий день! Ви щойно телефонували в ${T(C.name)}, ми не встигли взяти слухавку 🙏\nЧим можемо допомогти? Можу одразу записати вас.`,`Добрый день! Вы только что звонили в ${T(C.name)}, мы не успели взять трубку 🙏\nЧем можем помочь? Могу сразу записать вас.`));
  buttons([[L('Хочу записатися','Хочу записаться'),()=>book()]].concat(KEY==='dk'?[[L('Болить зуб','Болит зуб'),urgentFlow],[L('Записати дитину','Записать ребёнка'),()=>book('kids')]]:[[L('Ціни','Цены'),prices]]));
 }
+function addRtl(cls,text){const d=add(cls,text);d.classList.add('rtl');d.dir='rtl';return d}
+async function botRtl(text){busy=true;const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(ty);scroll();await wait(1100);ty.remove();addRtl('bot',text);busy=false}
+let batchDone=false;
+async function batchRemind(){
+ if(batchDone)return;batchDone=true;$('#remindAll').disabled=true;
+ const list=rows.filter(r=>r.st!=='done').sort((a,b)=>a.t.localeCompare(b.t));
+ sys(L(`🔔 ${dstr(now)}, 18:00 · AI розсилає нагадування всім пацієнтам на завтра`,`🔔 ${dstr(now)}, 18:00 · AI рассылает напоминания всем пациентам на завтра`));
+ log(L(`AI розіслав ${list.length} нагадувань на завтра, кожному його мовою`,`AI разослал ${list.length} напоминаний на завтра, каждому на его языке`));
+ for(const r of list){if(r.rem==='ok'||r.rem==='move')continue;r.rem='sent';if(r.st==='new')r.st='wait';renderCal();await wait(200)}
+ notify(L('Нагадування розіслано','Напоминания разосланы'));
+ await wait(700);
+ const outs=['ok','ok','move','ok','none','ok','ok'];
+ let i=0;
+ for(const r of list){
+  if(r.rem==='ok'||r.rem==='move')continue;
+  const o=r.me?'ok':(r.out||outs[i++%outs.length]);
+  if(r.lang==='AR'){
+   sys(L(`${r.p} отримує нагадування рідною мовою, арабською`,`${r.p} получает напоминание на родном языке, арабском`));
+   await botRtl(`مرحباً ${r.arName||''}! نذكّرك بموعدك غداً الساعة ⁦${r.t}⁩ في ⁦${T(C.name)}⁩.\nهل تؤكد حضورك؟`);
+   await wait(600);addRtl('me','نعم، سأحضر ✅');await wait(400);
+   await botRtl('شكراً لك! نحن في انتظارك 🙌');
+   sys(L(`Переклад: «нагадуємо про візит завтра о ${r.t}, підтверджуєте?» → «так, прийду»`,`Перевод: «напоминаем о визите завтра в ${r.t}, подтверждаете?» → «да, приду»`));
+   r.rem='ok';r.st='ok';log(L(`${esc(r.p)} підтвердив візит (арабською)`,`${esc(r.p)} подтвердил визит (на арабском)`));
+  }else if(o==='ok'){r.rem='ok';r.st='ok'}
+  else if(o==='move'){const d=C.docs[r.d];const alt=d.alt.concat(d.slots).find(t=>t!==r.t&&!rows.some(x=>x!==r&&x.d===r.d&&x.t===t))||d.alt[0];log(L(`${esc(r.p)} переніс запис ${r.t} → ${alt} сам, у чаті`,`${esc(r.p)} перенёс запись ${r.t} → ${alt} сам, в чате`));r.t=alt;r.rem='move';r.st='move'}
+  else{r.rem='none'}
+  renderCal();await wait(380);
+ }
+ const none=list.filter(r=>r.rem==='none');
+ if(none.length){await wait(500);sys(L('через 2 години','через 2 часа'));for(const r of none)addTask(L(`${esc(r.p)} не підтвердив(ла) візит на ${r.t} (${docN(r.d)}). Зателефонувати`,`${esc(r.p)} не подтвердил(а) визит на ${r.t} (${docN(r.d)}). Позвонить`),true)}
+ const c=k=>list.filter(r=>r.rem===k).length;
+ sys(L(`Підсумок: підтвердили ${c('ok')}, перенесли ${c('move')}, без відповіді ${c('none')}. Адміністратор дзвонить тільки ${c('none')===1?'одному пацієнту':c('none')+' пацієнтам'}`,`Итог: подтвердили ${c('ok')}, перенесли ${c('move')}, без ответа ${c('none')}. Администратор звонит только ${c('none')===1?'одному пациенту':c('none')+' пациентам'}`));
+ notify(L('Підсумок нагадувань у CRM','Итог напоминаний в CRM'));
+}
+$('#remindAll').onclick=()=>{if(busy||flow||auto||batchDone)return;qr.innerHTML='';show('chat');run(batchRemind)};
 async function urgentFlow(){await bot(T(C.urgentTxt));return pick(C.urgent,true)}
 async function restart(){
  rows=rows.filter(r=>!r.me);patient=null;appt=null;renderCal();renderCard();
@@ -587,7 +660,7 @@ async function peek(ms,target){
  await wait(ms);chk();show('chat',true);toTop();
 }
 async function autoplay(){
- auto=true;applyLang();$('#missed').disabled=true;
+ auto=true;applyLang();$('#missed').disabled=true;$('#remindAll').disabled=true;
  try{
   sys(L('▶ Демо: пацієнт пише ввечері, коли адміністраторів уже немає','▶ Демо: пациент пишет вечером, когда администраторов уже нет'));
   await typeIt(T(C.auto.first));
@@ -597,9 +670,16 @@ async function autoplay(){
   await peek(3400);
   await press('⏭');
   await peek(1800);
-  await press('🔁');
-  await press(C.docs[C.urgent].alt[0]);
-  await peek(2200);
+  if(C.batch){
+   await press('✅');
+   await idle();await wait(900);chk();
+   qr.innerHTML='';await run(batchRemind);
+   await peek(4500,'#remBox');
+  }else{
+   await press('🔁');
+   await press(C.docs[C.urgent].alt[0]);
+   await peek(2200);
+  }
   await typeIt(T(C.auto.q));
   await peek(2400,'#tasks');
   await idle();await wait(1000);chk();
@@ -608,12 +688,12 @@ async function autoplay(){
   await idle();await wait(600);
   sys(L('Кінець демо. Тепер спробуйте самі: напишіть будь-що як пацієнт','Конец демо. Теперь попробуйте сами: напишите что угодно как пациент'));
  }catch(e){}
- auto=false;$('#missed').disabled=false;applyLang();
+ auto=false;$('#missed').disabled=false;$('#remindAll').disabled=batchDone;applyLang();
 }
 $('#play').onclick=async()=>{
  if(auto){auto=false;$('#play').textContent=p('play');return}
  if(busy||flow)await idle();
- msgs.innerHTML='';qr.innerHTML='';tasks=0;$('#log').innerHTML='';rows=seedRows();patient=null;appt=null;channel='Instagram';branchView='all';step='start';
+ msgs.innerHTML='';qr.innerHTML='';tasks=0;$('#log').innerHTML='';rows=seedRows();batchDone=false;$('#remindAll').disabled=false;patient=null;appt=null;channel='Instagram';branchView='all';step='start';
  auto=true;applyLang();show('chat',true);
  if(window.innerWidth<=1000)toTop();else $('.grid').scrollIntoView({behavior:'smooth',block:'start'});
  log(L('AI-адміністратор онлайн','AI-администратор онлайн'));
