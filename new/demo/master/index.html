@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Демо: Telegram-бот для запису до майстра | AIM Technologies</title>
+<meta name="description" content="Інтерактивне демо Telegram-бота для запису: клієнт записується сам, майстер бачить графік і керує ним з телефона.">
+<meta property="og:title" content="Демо: Telegram-бот для запису до майстра">
+<meta property="og:description" content="Запишіться як клієнт і подивіться, що бачить майстер.">
+<meta name="theme-color" content="#0A0E13">
+<style>
+@font-face{font-family:'Manrope';src:url('../../fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:'Manrope';src:url('../../fonts/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#0A0E13;--card:#141B24;--card2:#1A232E;--line:#243040;--acc:#4CC38A;--acc2:#1E7F52;--txt:#F2F5F3;--mut:#9AA6B4;--warn:#E8B04B;--red:#E5675C;--tg:#2AABEE;--tgb:#17212B;--tgm:#2B5278}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(76,195,138,.12),transparent 60%),var(--bg)}
+a{color:var(--acc);text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:22px}.logo i{color:var(--acc);font-style:normal}
+.hbtn{font-size:14px;font-weight:700;border:1px solid var(--line);padding:9px 14px;border-radius:10px;color:var(--txt)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;font-weight:800;margin-bottom:10px}h1 span{color:var(--acc)}
+.lead{color:var(--mut);font-size:16px;line-height:1.55;max-width:720px}
+.note{margin-top:12px;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:inline-block;line-height:1.5}
+.mode{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.mode button{flex:1;min-width:240px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--txt)}
+.mode button b{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}
+.mode button b span{color:var(--acc)}
+.mode button small{color:var(--mut);font-size:13px;line-height:1.45;display:block}
+.mode button.on{border-color:var(--acc);background:#13241c;box-shadow:0 0 0 3px rgba(76,195,138,.15)}
+.tabs{display:none;gap:8px;margin:10px 0;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0}
+.tabs button{flex:1;font-weight:700;font-size:15px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+.tabs button.on{color:var(--txt);border-color:var(--acc);background:#13241c}
+.dot{position:absolute;top:8px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--red);display:none}.dot.show{display:block}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start;margin:14px 0 30px}
+.phone{background:var(--tgb);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:720px;position:sticky;top:12px}
+.tg-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1E2C3A}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f6a6c1,#c86b98);display:grid;place-items:center;font-size:19px;flex:none}
+.tg-name{font-weight:700;font-size:15px}.tg-sub{font-size:12px;color:#7d9bb5}
+.msgs{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:6px;background:#0E1621}
+.m{max-width:85%;padding:8px 11px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-line;animation:pop .25s ease}
+.m small{display:block;font-size:10.5px;opacity:.55;text-align:right;margin-top:2px}
+.bot{background:#182533;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--tgm);align-self:flex-end;border-bottom-right-radius:4px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-self:stretch;margin:2px 0 4px;animation:pop .25s ease}
+.kb.one{grid-template-columns:1fr}.kb.three{grid-template-columns:1fr 1fr 1fr}
+.kb button{background:#24384d;color:#e6eef5;border:0;border-radius:9px;padding:10px 6px;font-size:13.5px;font-weight:600}
+.kb button:hover,.kb button.press{background:#2f4b66}
+.kb.used button{opacity:.45;pointer-events:none}
+.sys{align-self:center;font-size:11.5px;color:#7d9bb5;background:#17212b;padding:5px 11px;border-radius:14px;text-align:center;animation:pop .25s ease}
+.typing{align-self:flex-start;background:#182533;border-radius:14px;padding:11px 13px;display:flex;gap:4px}
+.typing span{width:6px;height:6px;border-radius:50%;background:#7d9bb5;animation:b 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.inp{padding:10px;background:#17212B;border-top:1px solid #0b1219;display:flex;gap:8px}
+.inp input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--txt);background:#0E1621;border:1px solid #22303e;border-radius:20px;padding:10px 14px;outline:none}
+.inp button{width:42px;height:42px;border-radius:50%;border:0;background:var(--tg);color:#fff;font-size:17px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pt{font-weight:800;font-size:17px}.pd{font-size:13px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;transition:border-color .4s}
+.kpi b{display:block;font-size:24px;font-weight:800}.kpi span{font-size:12px;color:var(--mut)}
+.kpi.flash{border-color:var(--acc)}.kpi.flash b{color:var(--acc)}
+.sec{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:4px 0 8px}
+.days{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.days button{font-size:13px;font-weight:700;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+.days button.on{color:var(--txt);border-color:var(--acc);background:#13241c}
+.days button.off{text-decoration:line-through;opacity:.6}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.sl{border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.35;border:1px dashed var(--line);color:var(--mut);min-height:56px;transition:all .35s}
+.sl b{display:block;color:var(--txt);font-size:13.5px}
+.sl.busy{border:1px solid #2a3a4c;background:#1b2734;color:#c9d6e2}
+.sl.new{border:1px solid var(--acc);background:#13241c;animation:glow 1.2s ease 3}
+.sl.req{border:1px solid var(--warn);background:#2a2316}
+.sl.ok{border:1px solid var(--acc);background:#143022}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(76,195,138,.5)}}
+.dayoff{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13.5px;flex-wrap:wrap}
+.dayoff button,.req-act button{font-weight:700;font-size:13px;border-radius:9px;padding:8px 12px;border:1px solid var(--acc2);background:transparent;color:var(--acc)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:120px}
+.ntf{font-size:13px;padding:8px 10px;border-radius:9px;background:#13241c;border:1px solid #1f4a33;margin-bottom:6px;animation:pop .3s ease;line-height:1.45}
+.ntf.w{background:#2a2316;border-color:#4a3c1c}.ntf.r{background:#2a1716;border-color:#5a2a27}
+.req-act{display:flex;gap:6px;margin-top:6px}
+.cl{font-size:13px;padding:6px 0;border-bottom:1px solid #1c2633;display:flex;justify-content:space-between;gap:8px}
+.cl span{color:var(--mut)}
+.empty{color:var(--mut);font-size:13px;line-height:1.5}
+.lock{font-size:12.5px;color:var(--mut);background:#0f151c;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.5}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.f h3{font-size:16px;margin-bottom:8px;display:flex;justify-content:space-between}.f h3 span{color:var(--acc)}
+.f li{list-style:none;font-size:14px;color:var(--mut);line-height:1.5;padding:3px 0}
+.f li:before{content:'✓ ';color:var(--acc);font-weight:800}
+.f li.no:before{content:'— ';color:#56606c}
+.cta{background:linear-gradient(135deg,#12261c,#0f1a14);border:1px solid var(--acc2);border-radius:18px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.cta h3{font-size:20px;font-weight:800;margin-bottom:6px}.cta p{color:var(--mut);font-size:14.5px;line-height:1.5;max-width:560px}
+.btn{display:inline-block;background:var(--acc);color:#06130c;font-weight:800;font-size:15px;padding:13px 20px;border-radius:12px}
+footer{color:var(--mut);font-size:12.5px;padding:0 0 30px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:var(--acc);color:#06130c;font-weight:700;font-size:14px;padding:12px 16px;border-radius:12px;transition:transform .35s;z-index:50;max-width:92vw;text-align:center;cursor:pointer}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:960px){
+ .grid{grid-template-columns:1fr}.tabs{display:flex}
+ .grid>div{display:none}.grid>div.vis{display:block}.grid>.phone.vis{display:flex}
+ .phone{position:relative;top:0;height:calc(100dvh - 92px);min-height:460px}
+ .cols,.feat{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}
+ .hbtn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">AIM<i>.</i></div><a class="hbtn" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Написати в Telegram</a></header>
+
+<section>
+ <div class="tag">Інтерактивне демо</div>
+ <h1>Telegram-бот для запису <span>до майстра</span></h1>
+ <p class="lead">Запишіться як клієнт: оберіть послугу, день і час. Поруч видно, що в цей момент бачить майстер. На телефоні це вкладка «Майстер».</p>
+ <div class="note">Демо: майстер, послуги і ціни умовні. Оберіть варіант бота, щоб побачити різницю.</div>
+ <div class="mode" id="mode">
+  <button data-m="simple"><b>Простий бот <span>від $250</span></b><small>Клієнт залишає заявку, майстер підтверджує в один дотик, клієнту нагадування за день</small></button>
+  <button data-m="full" class="on"><b>Бот для запису <span>$400-550</span></b><small>Клієнт бачить вільні вікна і записується сам, підтверджує чи переносить, майстер змінює графік з телефона</small></button>
+ </div>
+</section>
+
+<div class="tabs"><button id="tC" class="on">💬 Клієнт</button><button id="tM">💅 Майстер<span class="dot" id="dot"></span></button></div>
+
+<div class="grid">
+ <div class="phone vis" id="pC">
+  <div class="tg-top"><div class="av">💅</div><div><div class="tg-name">Запис до майстра Олени</div><div class="tg-sub">бот</div></div></div>
+  <div class="msgs" id="msgs"></div>
+  <form class="inp" id="form" autocomplete="off"><input id="in" placeholder="Повідомлення"><button type="submit">➤</button></form>
+ </div>
+ <div class="panel" id="pM">
+  <div class="ph"><div><div class="pt">Кабінет майстра</div><div class="pd">так майстер бачить усе у своєму Telegram</div></div></div>
+  <div class="kpis">
+   <div class="kpi" id="k1"><b>0</b><span>записів на тиждень</span></div>
+   <div class="kpi" id="k2"><b>0</b><span>підтверджено</span></div>
+   <div class="kpi" id="k3"><b>0</b><span>клієнтів у базі</span></div>
+  </div>
+  <div class="sec">Графік</div>
+  <div class="days" id="days"></div>
+  <div class="slots" id="slots"></div>
+  <div id="dayoffBox"></div>
+  <div class="cols">
+   <div class="box"><div class="sec">Сповіщення</div><div id="ntf"><span class="empty">Тут зʼявляться нові записи і зміни.</span></div></div>
+   <div class="box"><div class="sec">База клієнтів</div><div id="base"></div></div>
+  </div>
+ </div>
+</div>
+
+<section>
+ <div class="feat">
+  <div class="f"><h3>Простий бот <span>від $250</span></h3><ul>
+   <li>клієнт обирає послугу і зручний час доби</li><li>майстру приходить заявка, підтвердження в один дотик</li><li>клієнту підтвердження і нагадування за день</li>
+   <li class="no">вільні вікна клієнт не бачить</li><li class="no">без переносу самим клієнтом і без бази клієнтів</li></ul></div>
+  <div class="f"><h3>Бот для запису <span>$400-550</span></h3><ul>
+   <li>клієнт бачить вільні вікна і записується сам, 24/7</li><li>нагадування за день, підтвердження, перенос і скасування самим клієнтом</li><li>майстер змінює графік і вихідні з телефона</li><li>база клієнтів з історією візитів</li><li>звільнене вікно одразу знову доступне для запису</li></ul></div>
+ </div>
+ <div class="cta"><div><h3>Хочете такого бота для себе?</h3><p>Оплата разова, бот ваш, без абонплати сервісу. Окремо тільки сервер, близько $5 на місяць.</p></div><a class="btn" href="https://t.me/andrii_dob2121" target="_blank" rel="noopener">Обговорити в Telegram</a></div>
+ <footer>AIM Technologies · <a href="../../">кейси і ціни</a></footer>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const msgs=$('#msgs'),inp=$('#in');
+const SV=[{k:'man',n:'Манікюр з покриттям',d:2,p:650},{k:'ped',n:'Педикюр',d:2,p:800},{k:'cor',n:'Корекція покриття',d:1.5,p:550},{k:'des',n:'Дизайн (додатково)',d:0.5,p:150}];
+const WD=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+const now=new Date();
+const DAYS=[];for(let i=1;DAYS.length<4;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(d.getDay()!==0)DAYS.push(d)}
+const dk=d=>d.toISOString().slice(0,10);
+const dl=d=>`${WD[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}`;
+const TIMES=['10:00','12:30','15:00','17:30'];
+let mode='full',state,view,busy=false,mobileM=false,flowId=0;
+function reset(){
+ state={book:{},off:{},clients:[{n:'Марія К.',v:6},{n:'Аліна Р.',v:3},{n:'Тетяна В.',v:9}],confirmed:0,cur:null,req:null,client:null};
+ // seed bookings
+ const s=state.book;
+ s[dk(DAYS[0])+' 10:00']={n:'Марія К.',sv:'Манікюр з покриттям',st:'ok'};
+ s[dk(DAYS[0])+' 15:00']={n:'Аліна Р.',sv:'Педикюр',st:'ok'};
+ s[dk(DAYS[1])+' 12:30']={n:'Тетяна В.',sv:'Корекція покриття',st:'busy'};
+ s[dk(DAYS[2])+' 17:30']={n:'Марія К.',sv:'Педикюр',st:'busy'};
+ view=dk(DAYS[0]);state.confirmed=2;
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const clock=()=>new Date().toTimeString().slice(0,5);
+function scroll(){msgs.scrollTop=msgs.scrollHeight}
+function add(cls,t){const d=document.createElement('div');d.className='m '+cls;d.textContent=t;const s=document.createElement('small');s.textContent=clock();d.appendChild(s);msgs.appendChild(d);scroll();return d}
+function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;msgs.appendChild(d);scroll()}
+async function bot(t,ms){busy=true;const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(ty);scroll();await wait(ms||Math.min(1200,450+t.length*6));ty.remove();add('bot',t);busy=false}
+function kb(list,cols){const id=flowId;const w=document.createElement('div');w.className='kb'+(cols===1?' one':cols===3?' three':'');list.forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=async()=>{if(busy||id!==flowId)return;w.classList.add('used');b.classList.add('press');add('me',l);await fn()};w.appendChild(b)});msgs.appendChild(w);scroll()}
+function toast(t){if(window.innerWidth<=960&&!mobileM){$('#dot').classList.add('show');const x=$('#toast');x.textContent=t+' →';x.classList.add('show');clearTimeout(x._h);x._h=setTimeout(()=>x.classList.remove('show'),3000)}}
+$('#toast').onclick=()=>{show('m');$('#toast').classList.remove('show')};
+function show(w){mobileM=w==='m';$('#pC').classList.toggle('vis',!mobileM);$('#pM').classList.toggle('vis',mobileM);$('#tC').classList.toggle('on',!mobileM);$('#tM').classList.toggle('on',mobileM);if(mobileM)$('#dot').classList.remove('show')}
+$('#tC').onclick=()=>show('c');$('#tM').onclick=()=>show('m');
+function flash(id,v){const k=$(id),b=k.querySelector('b');if(b.textContent!=String(v)){b.textContent=v;k.classList.add('flash');setTimeout(()=>k.classList.remove('flash'),1400)}}
+function ntf(t,c){const n=$('#ntf');if(n.querySelector('.empty'))n.innerHTML='';const d=document.createElement('div');d.className='ntf '+(c||'');d.innerHTML=`<b>${clock()}</b> · ${t}`;n.prepend(d);return d}
+function render(fresh){
+ $('#days').innerHTML=DAYS.map(d=>`<button data-d="${dk(d)}" class="${dk(d)===view?'on':''} ${state.off[dk(d)]?'off':''}">${dl(d)}</button>`).join('');
+ const off=state.off[view];
+ $('#slots').innerHTML=TIMES.map(t=>{const b=state.book[view+' '+t];
+  if(off)return `<div class="sl"><b>${t}</b>вихідний</div>`;
+  if(!b)return `<div class="sl"><b>${t}</b>вільно</div>`;
+  const cls=b.st==='req'?'req':(b.me&&b===fresh?'new':(b.st==='ok'?'ok':'busy'));
+  const lbl=b.st==='req'?'заявка, чекає підтвердження':b.st==='ok'?'підтверджено':'записано';
+  return `<div class="sl ${cls}"><b>${t} · ${b.n}</b>${b.sv}<br><span style="font-size:11.5px;opacity:.8">${lbl}</span></div>`}).join('');
+ const dayoff=$('#dayoffBox');
+ if(mode==='full'){const d=DAYS.find(x=>dk(x)===view);dayoff.innerHTML=`<div class="dayoff"><span>Змінити графік з телефона: ${dl(d)}</span><button id="offBtn">${state.off[view]?'Повернути робочий день':'Зробити вихідним'}</button></div>`;$('#offBtn').onclick=toggleOff}
+ else dayoff.innerHTML=`<div class="lock">У простому боті клієнт не бачить графік: він залишає заявку, а ви підтверджуєте її самі. Керування графіком і база клієнтів є у варіанті «Бот для запису».</div>`;
+ const all=Object.values(state.book);
+ flash('#k1',all.length);flash('#k2',all.filter(b=>b.st==='ok').length);flash('#k3',state.clients.length);
+ $('#base').innerHTML=mode==='full'?state.clients.slice().reverse().map(c=>`<div class="cl"><b>${c.n}${c.me?' ★':''}</b><span>${c.v} ${c.v===1?'візит':c.v<5?'візити':'візитів'}</span></div>`).join(''):'<span class="empty">База клієнтів з історією візитів є у варіанті «Бот для запису».</span>';
+}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.d;render()};
+function toggleOff(){const was=state.off[view];if(!was&&TIMES.some(t=>state.book[view+' '+t])){ntf('У цей день уже є записи. Бот запропонує клієнтам перенести','w')}state.off[view]=!was;render();ntf(was?`${dl(DAYS.find(x=>dk(x)===view))} знову робочий, вікна відкриті для запису`:`${dl(DAYS.find(x=>dk(x)===view))} став вихідним, бот більше не пропонує цей день`)}
+function freeSlots(d){return state.off[dk(d)]?[]:TIMES.filter(t=>!state.book[dk(d)+' '+t])}
+/* ---------- full flow ---------- */
+async function startFull(){
+ await bot('Вітаю! Я бот для запису до майстра Олени 💅\nОберіть послугу:',700);
+ kb(SV.slice(0,3).map(s=>[`${s.n} · ${s.p} грн`,()=>pickDay(s)]),1);
+}
+async function pickDay(s){state.cur={sv:s};await bot(`${s.n}, ${s.d} год, ${s.p} грн.\nОберіть день:`);
+ kb(DAYS.map(d=>[`${dl(d)}${state.off[dk(d)]?' · вихідний':freeSlots(d).length?'':' · зайнято'}`,()=>pickTime(d)]),2)}
+async function pickTime(d){
+ const fs=freeSlots(d);if(!fs.length){await bot('На цей день вільних вікон немає 😔 Оберіть інший:');return kb(DAYS.filter(x=>freeSlots(x).length).map(x=>[dl(x),()=>pickTime(x)]),2)}
+ state.cur.d=d;view=dk(d);render();
+ await bot(`Вільний час на ${dl(d)}:`);kb(fs.map(t=>[t,()=>pickContact(t)]),fs.length>=3?3:2)}
+async function pickContact(t){state.cur.t=t;
+ if(state.client){return confirmBook()}
+ await bot('Як до вас звертатись і ваш номер? Або натисніть кнопку нижче');kb([['📱 Поділитися контактом',()=>{state.client={n:'Ірина',ph:'+380 67 123 45 67'};return confirmBook()}]],1);awaitText=t=>{const ph=(t.match(/(\+?\d[\d\s-]{8,}\d)/)||[])[1];const n=(t.replace(ph||'','').trim().split(/\s+/)[0]||'Клієнт');state.client={n:n[0].toUpperCase()+n.slice(1),ph:ph||'—'};return confirmBook()}}
+let awaitText=null;
+async function confirmBook(){awaitText=null;
+ const c=state.cur,key=dk(c.d)+' '+c.t;
+ const b={n:state.client.n,sv:c.sv.n,st:'busy',me:1};state.book[key]=b;state.cur.key=key;
+ if(!state.clients.find(x=>x.me))state.clients.push({n:state.client.n,v:1,me:1});
+ await bot(`Готово ✅ Ви записані:\n${c.sv.n}\n${dl(c.d)}, ${c.t}\nАдреса: вул. Демонстраційна, 5\n\nЗа день надішлю нагадування. Перенести чи скасувати можна тут, у боті.`);
+ view=dk(c.d);render(b);ntf(`Новий запис: <b>${state.client.n}</b>, ${c.sv.n}, ${dl(c.d)} о ${c.t}`);toast('Майстру прийшов новий запис');
+ sys('Подивіться кабінет майстра: запис уже в графіку');
+ kb([['⏭ Нагадування за день',remindFull]],1);
+}
+async function remindFull(){
+ const c=state.cur,b=state.book[c.key];
+ sys('за день до візиту, 18:00');
+ await bot(`${state.client.n}, нагадуємо: завтра о ${c.t} ${c.sv.n.toLowerCase()} у майстра Олени 💅\nПідтверджуєте?`);
+ kb([['✅ Так, буду',async()=>{b.st='ok';render(b);ntf(`<b>${state.client.n}</b> підтвердила візит`);toast('Клієнт підтвердив');await bot('Дякую! Чекаємо на вас 🌸');endFull()}],['🔁 Перенести',moveFull],['❌ Скасувати',cancelFull]],3);
+}
+async function moveFull(){const c=state.cur;const opts=[];DAYS.forEach(d=>freeSlots(d).forEach(t=>{if(opts.length<4)opts.push([d,t])}));
+ await bot('Оберіть новий час:');kb(opts.map(([d,t])=>[`${dl(d)} ${t}`,async()=>{const old=state.book[c.key];delete state.book[c.key];c.d=d;c.t=t;c.key=dk(d)+' '+t;old.st='ok';state.book[c.key]=old;view=dk(d);render(old);ntf(`<b>${state.client.n}</b> перенесла запис на ${dl(d)} ${t}. Старе вікно знову вільне`,'w');toast('Клієнт переніс запис');await bot(`Перенесено ✅ ${dl(d)}, ${t}. Нагадування теж перенесено.`);endFull()}]),2)}
+async function cancelFull(){const c=state.cur;delete state.book[c.key];render();ntf(`<b>${state.client.n}</b> скасувала запис на ${dl(c.d)} ${c.t}. Вікно знову доступне для запису`,'r');toast('Запис скасовано, вікно вільне');await bot('Запис скасовано. Будемо раді бачити вас іншим разом 🌸');endFull()}
+async function endFull(){sys('Спробуйте в кабінеті майстра зробити день вихідним, а потім знову записатись');kb([['🔄 Записатися ще раз',()=>{state.client=state.client;return startFull()}]],1)}
+/* ---------- simple flow ---------- */
+async function startSimple(){
+ await bot('Вітаю! Я бот для запису до майстра Олени 💅\nОберіть послугу:',700);
+ kb(SV.slice(0,3).map(s=>[`${s.n} · ${s.p} грн`,()=>sDay(s)]),1);
+}
+async function sDay(s){state.cur={sv:s};await bot('Який день вам зручний?');kb(DAYS.map(d=>[dl(d),()=>sPart(d)]),2)}
+async function sPart(d){state.cur.d=d;await bot('Який час доби?');kb([['Ранок',()=>sReq('ранок')],['День',()=>sReq('день')],['Вечір',()=>sReq('вечір')]],3)}
+async function sReq(part){
+ state.client=state.client||{n:'Ірина',ph:'+380 67 123 45 67'};
+ const c=state.cur;c.part=part;
+ await bot(`Дякую! Заявку передала майстру:\n${c.sv.n}, ${dl(c.d)}, ${part}\nОлена підтвердить точний час найближчим часом.`);
+ const t={'ранок':'10:00','день':'12:30','вечір':'17:30'}[part];const t2=state.book[dk(c.d)+' '+t]?TIMES.find(x=>!state.book[dk(c.d)+' '+x])||t:t;
+ c.t=t2;c.key=dk(c.d)+' '+t2;
+ const b={n:state.client.n,sv:c.sv.n,st:'req',me:1};state.book[c.key]=b;view=dk(c.d);render();
+ const n=ntf(`Нова заявка: <b>${state.client.n}</b>, ${c.sv.n}, ${dl(c.d)}, ${part}<div class="req-act"><button id="accBtn">Підтвердити на ${t2}</button></div>`,'w');
+ toast('Майстру прийшла заявка');sys('Майстер підтверджує заявку в кабінеті');
+ $('#accBtn').onclick=()=>acceptSimple(n);
+ if(window.__auto)setTimeout(()=>acceptSimple(n),2600);
+}
+async function acceptSimple(n){const c=state.cur,b=state.book[c.key];if(!b||b.st!=='req')return;b.st='ok';n.querySelector('.req-act').remove();render(b);ntf(`Ви підтвердили запис ${state.client.n} на ${dl(c.d)} ${c.t}`);show('c');
+ await bot(`Олена підтвердила ваш запис ✅\n${c.sv.n}\n${dl(c.d)}, ${c.t}\nАдреса: вул. Демонстраційна, 5`);
+ kb([['⏭ Нагадування за день',async()=>{sys('за день до візиту, 18:00');await bot(`${state.client.n}, нагадуємо: завтра о ${c.t} ${c.sv.n.toLowerCase()} у майстра Олени 💅 Чекаємо на вас!`);sys('У простому боті перенос і скасування клієнт узгоджує з майстром особисто');kb([['🔄 Почати спочатку',()=>startSimple()]],1)}]],1)}
+/* ---------- modes ---------- */
+function setMode(m){mode=m;flowId++;document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));reset();msgs.innerHTML='';$('#ntf').innerHTML='<span class="empty">Тут зʼявляться нові записи і зміни.</span>';render();show('c');(m==='full'?startFull:startSimple)()}
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;setMode(b.dataset.m)};
+$('#form').onsubmit=async e=>{e.preventDefault();const t=inp.value.trim();if(!t||busy)return;inp.value='';add('me',t);
+ if(awaitText)return awaitText(t);
+ await bot('Я бот для запису 🙂 Оберіть, будь ласка, послугу кнопками нижче, а з іншими питаннями майстер відповість особисто.');(mode==='full'?startFull:startSimple)()};
+setMode('full');
+})();
+</script>
+</body>
+</html>
